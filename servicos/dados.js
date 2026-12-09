@@ -1,16 +1,16 @@
 // Conteúdo das páginas de detalhe de cada serviço (servicos/detalhe/?s=<slug>).
-// TODO(João): conferir os textos; anos de experiência, cidade, prazos e dias de suporte ficaram de fora até você confirmar.
+// Confirmado pelo João: 10 anos de programação, base em São Carlos (SP), sites em 2 a 4 semanas, 30 dias de suporte.
 window.SERVICOS = {
   sites: {
     nome: 'Criação de Sites', mock: 'site',
     titulo: ['Criação de sites', 'profissionais', 'que trabalham pelo seu negócio'],
-    lead: 'Sites rápidos, que funcionam bem no celular e estão prontos para o Google, planejados a partir do seu objetivo, e não de um template genérico. Do briefing à publicação, falando direto com quem programa.',
-    numeros: [['Investimento', 'a partir de R$ 1.200'], ['Atendimento', 'Online, todo o Brasil'], ['Entrega', 'SEO técnico incluso']],
+    lead: 'Sites rápidos, que funcionam bem no celular e estão prontos para o Google, planejados a partir do seu objetivo, e não de um template genérico. Do briefing à publicação, com quem programa há mais de 10 anos.',
+    numeros: [['Experiência', '10+ anos'], ['Investimento', 'a partir de R$ 1.200'], ['Atendimento', 'Online, todo o Brasil'], ['Entrega', 'SEO técnico incluso']],
     selos: [['busca', '1ª página', 'pronto para o Google'], ['velocidade', '98/100', 'Performance']],
     resumo: {
       titulo: 'O que você recebe ao criar um site comigo',
-      texto: 'Um <b>site profissional sob medida</b>, que se adapta a celular, tablet e computador, com <b>SEO técnico</b> aplicado desde o código, carregamento rápido, certificado de segurança (HTTPS) e integração com WhatsApp, Google Analytics e Search Console. Projetos a partir de <b>R$ 1.200</b>, com atendimento online para qualquer cidade do Brasil.',
-      lista: ['Design exclusivo para a sua marca', 'Domínio e acessos no seu nome', 'Painel para editar os textos, quando precisar', 'Suporte depois da publicação'],
+      texto: 'Um <b>site profissional sob medida</b>, que se adapta a celular, tablet e computador, com <b>SEO técnico</b> aplicado desde o código, carregamento rápido, certificado de segurança (HTTPS) e integração com WhatsApp, Google Analytics e Search Console. Projetos a partir de <b>R$ 1.200</b>, com prazo médio de <b>2 a 4 semanas</b> e atendimento online para qualquer cidade do Brasil.',
+      lista: ['Design exclusivo para a sua marca', 'Domínio e acessos no seu nome', 'Painel para editar os textos, quando precisar', '30 dias de suporte após a publicação'],
     },
     porque: {
       titulo: 'Um site bem feito é o vendedor que nunca tira folga',
@@ -40,12 +40,12 @@ window.SERVICOS = {
     nome: 'Criação de Landing Pages', mock: 'landing',
     titulo: ['Landing pages', 'que convertem', 'visita em cliente'],
     lead: 'Uma página com um único objetivo: fazer a pessoa agir. Texto, design e velocidade trabalhando juntos para transformar o clique do anúncio em contato, cadastro ou venda.',
-    numeros: [['Investimento', 'a partir de R$ 1.200'], ['Foco', 'Conversão'], ['Entrega', 'Medição configurada']],
+    numeros: [['Experiência', '10+ anos'], ['Investimento', 'a partir de R$ 1.200'], ['Foco', 'Conversão'], ['Entrega', 'Medição configurada']],
     selos: [['chat', 'Novo contato', 'pelo WhatsApp'], ['alvo', '1 objetivo', 'sem distrações']],
     resumo: {
       titulo: 'O que você recebe na sua landing page',
-      texto: 'Uma <b>página de vendas sob medida</b>, com estrutura de persuasão (problema, solução, prova e chamada), <b>carregamento rápido</b> para não perder o clique pago, formulário ou botão de WhatsApp e acompanhamento das conversões com Google Analytics e Meta Pixel. Projetos a partir de <b>R$ 1.200</b>.',
-      lista: ['Texto e estrutura pensados para converter', 'Versão para celular em primeiro lugar', 'Integração com WhatsApp, formulário ou CRM', 'Medição de conversões configurada'],
+      texto: 'Uma <b>página de vendas sob medida</b>, com estrutura de persuasão (problema, solução, prova e chamada), <b>carregamento rápido</b> para não perder o clique pago, formulário ou botão de WhatsApp e acompanhamento das conversões com Google Analytics e Meta Pixel. Projetos a partir de <b>R$ 1.200</b>, com prazo médio de <b>2 a 4 semanas</b>.',
+      lista: ['Texto e estrutura pensados para converter', 'Versão para celular em primeiro lugar', 'Integração com WhatsApp, formulário ou CRM', 'Medição de conversões configurada', '30 dias de suporte após a entrega'],
     },
     porque: {
       titulo: 'Anúncio bom em página ruim é dinheiro jogado fora',
@@ -75,12 +75,12 @@ window.SERVICOS = {
     nome: 'Criação de Sistemas', mock: 'sistema',
     titulo: ['Sistemas', 'sob medida', 'para o jeito que você trabalha'],
     lead: 'Chega de planilha, papel e retrabalho. Sistemas web feitos em volta do seu processo, com a sua equipe usando no computador e no celular.',
-    numeros: [['Investimento', 'a partir de R$ 3.500'], ['Acesso', 'Computador e celular'], ['Dados', 'Seus, com backup']],
+    numeros: [['Experiência', '10+ anos'], ['Investimento', 'a partir de R$ 3.500'], ['Acesso', 'Computador e celular'], ['Dados', 'Seus, com backup']],
     selos: [['camadas', 'Tudo num lugar só', 'clientes, pedidos e financeiro'], ['celular', 'No celular', 'de qualquer lugar']],
     resumo: {
       titulo: 'O que você recebe ao criar um sistema comigo',
       texto: 'Um <b>sistema web sob medida</b>, desenhado a partir do seu processo real, com <b>login por usuário e níveis de acesso</b>, banco de dados na nuvem com backup, funcionamento no computador e no celular e integrações com as ferramentas que você já usa. Projetos a partir de <b>R$ 3.500</b>.',
-      lista: ['Levantamento do processo antes de programar', 'Telas pensadas para quem vai usar', 'Relatórios e painéis com os números do negócio', 'Treinamento da equipe na entrega'],
+      lista: ['Levantamento do processo antes de programar', 'Telas pensadas para quem vai usar', 'Relatórios e painéis com os números do negócio', 'Treinamento da equipe na entrega', '30 dias de suporte após a entrega'],
     },
     porque: {
       titulo: 'Planilha não escala; processo bem desenhado, sim',
@@ -110,12 +110,12 @@ window.SERVICOS = {
     nome: 'Criação de SaaS', mock: 'saas',
     titulo: ['Criação de', 'SaaS', 'pronto para crescer'],
     lead: 'Transforme a sua ideia em uma plataforma por assinatura: cadastro, planos, pagamento recorrente e painel, com uma base pensada para aguentar o crescimento.',
-    numeros: [['Investimento', 'a partir de R$ 5.000'], ['Modelo', 'Assinatura recorrente'], ['Base', 'Segura e escalável']],
+    numeros: [['Experiência', '10+ anos'], ['Investimento', 'a partir de R$ 5.000'], ['Modelo', 'Assinatura recorrente'], ['Base', 'Segura e escalável']],
     selos: [['cartao', 'Nova assinatura', 'plano Pro · mensal'], ['usuarios', 'Multiusuário', 'cada cliente no seu espaço']],
     resumo: {
       titulo: 'O que você recebe ao criar um SaaS comigo',
       texto: 'Uma <b>plataforma multiusuário</b> com cadastro e login, <b>planos e cobrança recorrente</b> integrados a um meio de pagamento, painel do cliente e painel administrativo, permissões por conta e integrações por API com os serviços que o produto precisa. Projetos a partir de <b>R$ 5.000</b>.',
-      lista: ['MVP primeiro, para validar rápido', 'Cobrança recorrente automática', 'Painel administrativo com métricas', 'Código e infraestrutura no seu nome'],
+      lista: ['MVP primeiro, para validar rápido', 'Cobrança recorrente automática', 'Painel administrativo com métricas', 'Código e infraestrutura no seu nome', '30 dias de suporte após a entrega'],
     },
     porque: {
       titulo: 'Receita recorrente começa com uma base bem feita',
@@ -145,12 +145,12 @@ window.SERVICOS = {
     nome: 'Criação de Aplicativos Mobile', mock: 'app',
     titulo: ['Aplicativos', 'Android e iOS', 'com um só código'],
     lead: 'Apps rápidos e bonitos, ligados ao seu sistema e publicados na Google Play e na App Store. Um código só para as duas lojas reduz custo e prazo.',
-    numeros: [['Investimento', 'Sob consulta'], ['Plataformas', 'Android e iOS'], ['Recursos', 'Notificações push']],
+    numeros: [['Experiência', '10+ anos'], ['Investimento', 'Sob consulta'], ['Plataformas', 'Android e iOS'], ['Recursos', 'Notificações push']],
     selos: [['sino', 'Notificação', 'seu pedido saiu para entrega'], ['codigo', 'Um código', 'Android e iOS']],
     resumo: {
       titulo: 'O que você recebe ao criar um app comigo',
       texto: 'Um <b>aplicativo multiplataforma</b> para Android e iOS feito com um único código, com <b>notificações push</b>, login, integração com o seu sistema ou API, funcionamento offline quando necessário e <b>publicação nas lojas</b> acompanhada de perto. O valor é <b>sob consulta</b>, porque depende das telas e integrações.',
-      lista: ['Design pensado para o toque', 'Publicação na Google Play e na App Store', 'Notificações push e uso offline', 'Contas das lojas no seu nome'],
+      lista: ['Design pensado para o toque', 'Publicação na Google Play e na App Store', 'Notificações push e uso offline', 'Contas das lojas no seu nome', '30 dias de suporte após a entrega'],
     },
     porque: {
       titulo: 'O app fica no bolso do seu cliente',
