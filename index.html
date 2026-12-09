@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>João Groote · Sistemas sob medida</title>
+<meta name="description" content="João Groote faz sistemas sob medida para pequenas e médias empresas. Marque uma conversa.">
+<meta name="theme-color" content="#0b0d14">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #07080d; --card: #0b0d14; --ink: #eef0f5; --mute: #a3a9b8; --fraco: #7a8296; --linha: rgba(238,240,245,.09); --acc: #5be7c4; --ease: cubic-bezier(.22,1,.36,1); color-scheme: dark; }
+  * { box-sizing: border-box; margin: 0; }
+  body { min-height: 100svh; display: grid; place-items: center; padding: 24px; background: var(--bg); color: var(--ink); font: 400 16px/1.6 "IBM Plex Sans", system-ui, sans-serif; }
+  .cartao { width: min(560px, 100%); border: 1px solid var(--linha); border-radius: 16px; background: var(--card); overflow: hidden; box-shadow: 0 40px 100px rgba(0,0,0,.5); }
+  .corpo { padding: clamp(28px, 6vw, 48px); display: grid; gap: 28px; }
+  .g { width: 56px; height: 56px; }
+  h1 { font: 400 clamp(2.75rem, 9vw, 4rem)/1 "Instrument Serif", Georgia, serif; }
+  h1 b { color: var(--acc); font-weight: 400; }
+  .lead { color: var(--mute); max-width: 40ch; margin-top: 12px; }
+  .acoes { display: grid; gap: 12px; }
+  .btn { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 20px; border-radius: 10px; border: 1px solid var(--linha); color: var(--ink); text-decoration: none; transition: border-color 240ms var(--ease), background 240ms var(--ease); }
+  .btn small { color: var(--fraco); font: 400 13px "IBM Plex Mono", monospace; }
+  .btn:hover { border-color: rgba(238,240,245,.24); }
+  .btn.primeiro { background: var(--ink); color: var(--card); border-color: var(--ink); }
+  .btn.primeiro small { color: #4a5060; }
+  .btn.primeiro:hover { background: var(--acc); border-color: var(--acc); }
+  .btn[hidden] { display: none; }
+  .btn span::after { content: "→"; display: inline-block; margin-left: .4em; transition: transform 240ms var(--ease); }
+  .btn:hover span::after { transform: translateX(4px); }
+  .btn:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
+  .carimbo { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--linha); font: 400 12px/1.4 "IBM Plex Mono", monospace; color: var(--fraco); }
+  .carimbo div { padding: 12px 16px; }
+  .carimbo div + div { border-left: 1px solid var(--linha); }
+  .carimbo b { display: block; font-weight: 400; color: var(--mute); }
+  @media (prefers-reduced-motion: no-preference) {
+    .corpo > * { animation: sobe 900ms var(--ease) both; }
+    .corpo > :nth-child(2) { animation-delay: 80ms; } .corpo > :nth-child(3) { animation-delay: 160ms; }
+    .g path:first-child { stroke-dasharray: 120; animation: traca 1200ms var(--ease) both; }
+    .g path:last-child { stroke-dasharray: 17; animation: traca 600ms var(--ease) 900ms both; }
+    @keyframes sobe { from { opacity: 0; transform: translateY(16px); } }
+    @keyframes traca { from { stroke-dashoffset: 120; } }
+  }
+</style>
+</head>
+<body>
+<main class="cartao">
+  <div class="corpo">
+    <svg class="g" viewBox="0 0 48 48" role="img" aria-label="G, símbolo de João Groote"><path d="M39 15V9H9v30h30V25" fill="none" stroke="currentColor" stroke-width="5"/><path d="M41.5 25H25" fill="none" stroke="var(--acc)" stroke-width="5"/></svg>
+    <div>
+      <h1>João Groote<b>.</b></h1>
+      <p class="lead">Faço sistemas sob medida para pequenas e médias empresas, do rascunho ao sistema no ar. Se você chegou aqui pelo G no rodapé de um site, foi eu que fiz.</p>
+    </div>
+    <nav class="acoes" aria-label="Contato">
+      <a class="btn primeiro" href="conversa/"><span>Marcar uma conversa</span><small>30 dias livres</small></a>
+      <a class="btn" id="zap" target="_blank" rel="noopener" hidden><span>WhatsApp</span><small>resposta no mesmo dia</small></a>
+      <a class="btn" id="mail"><span>E-mail</span><small id="mail-txt"></small></a>
+    </nav>
+  </div>
+  <div class="carimbo" aria-hidden="true">
+    <div><b>Projeto</b>Cartão</div>
+    <div><b>Escala</b>1:1</div>
+    <div><b>Folha</b>01 / 01 · 2026</div>
+  </div>
+</main>
+<script src="conversa/livre.js"></script>
+<script>
+  const { EMAIL, WHATSAPP } = window.agendaLivre;
+  const mail = document.getElementById('mail'), zap = document.getElementById('zap');
+  mail.href = 'mailto:' + EMAIL; document.getElementById('mail-txt').textContent = EMAIL;
+  if (WHATSAPP) { zap.hidden = false; zap.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('Olá, João! Vim pelo seu cartão.'); }
+</script>
+</body>
+</html>
