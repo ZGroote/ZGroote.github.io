@@ -2,7 +2,7 @@
 // O pedido vai pela mensagem de WhatsApp ou e-mail que a pessoa envia; João confirma na mão.
 (() => {
   const EMAIL = 'jaogroote@gmail.com';
-  const WHATSAPP = ''; // só dígitos, com DDI e DDD (ex.: 5561900000000). Vazio esconde o botão.
+  const WHATSAPP = '5516981288075'; // só dígitos, com DDI e DDD (ex.: 5561900000000). Vazio esconde o botão.
   const HORAS = [9, 10, 11, 14, 15, 16, 17];
   const horarios = [];
   for (let n = 1; n <= 30; n++) {
