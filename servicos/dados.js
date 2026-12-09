@@ -75,11 +75,11 @@ window.SERVICOS = {
     nome: 'Criação de Sistemas', mock: 'sistema',
     titulo: ['Sistemas', 'sob medida', 'para o jeito que você trabalha'],
     lead: 'Chega de planilha, papel e retrabalho. Sistemas web feitos em volta do seu processo, com a sua equipe usando no computador e no celular.',
-    numeros: [['Experiência', '10+ anos'], ['Investimento', 'a partir de R$ 3.500'], ['Acesso', 'Computador e celular'], ['Dados', 'Seus, com backup']],
+    numeros: [['Experiência', '10+ anos'], ['Investimento', 'a partir de R$ 5.000'], ['Acesso', 'Computador e celular'], ['Dados', 'Seus, com backup']],
     selos: [['camadas', 'Tudo num lugar só', 'clientes, pedidos e financeiro'], ['celular', 'No celular', 'de qualquer lugar']],
     resumo: {
       titulo: 'O que você recebe ao criar um sistema comigo',
-      texto: 'Um <b>sistema web sob medida</b>, desenhado a partir do seu processo real, com <b>login por usuário e níveis de acesso</b>, banco de dados na nuvem com backup, funcionamento no computador e no celular e integrações com as ferramentas que você já usa. Projetos a partir de <b>R$ 3.500</b>.',
+      texto: 'Um <b>sistema web sob medida</b>, desenhado a partir do seu processo real, com <b>login por usuário e níveis de acesso</b>, banco de dados na nuvem com backup, funcionamento no computador e no celular e integrações com as ferramentas que você já usa. Projetos a partir de <b>R$ 5.000</b>.',
       lista: ['Levantamento do processo antes de programar', 'Telas pensadas para quem vai usar', 'Relatórios e painéis com os números do negócio', 'Treinamento da equipe na entrega', '30 dias de suporte após a entrega'],
     },
     porque: {
@@ -110,11 +110,11 @@ window.SERVICOS = {
     nome: 'Criação de SaaS', mock: 'saas',
     titulo: ['Criação de', 'SaaS', 'pronto para crescer'],
     lead: 'Transforme a sua ideia em uma plataforma por assinatura: cadastro, planos, pagamento recorrente e painel, com uma base pensada para aguentar o crescimento.',
-    numeros: [['Experiência', '10+ anos'], ['Investimento', 'a partir de R$ 5.000'], ['Modelo', 'Assinatura recorrente'], ['Base', 'Segura e escalável']],
+    numeros: [['Experiência', '10+ anos'], ['Investimento', 'a partir de R$ 7.500'], ['Modelo', 'Assinatura recorrente'], ['Base', 'Segura e escalável']],
     selos: [['cartao', 'Nova assinatura', 'plano Pro · mensal'], ['usuarios', 'Multiusuário', 'cada cliente no seu espaço']],
     resumo: {
       titulo: 'O que você recebe ao criar um SaaS comigo',
-      texto: 'Uma <b>plataforma multiusuário</b> com cadastro e login, <b>planos e cobrança recorrente</b> integrados a um meio de pagamento, painel do cliente e painel administrativo, permissões por conta e integrações por API com os serviços que o produto precisa. Projetos a partir de <b>R$ 5.000</b>.',
+      texto: 'Uma <b>plataforma multiusuário</b> com cadastro e login, <b>planos e cobrança recorrente</b> integrados a um meio de pagamento, painel do cliente e painel administrativo, permissões por conta e integrações por API com os serviços que o produto precisa. Projetos a partir de <b>R$ 7.500</b>.',
       lista: ['MVP primeiro, para validar rápido', 'Cobrança recorrente automática', 'Painel administrativo com métricas', 'Código e infraestrutura no seu nome', '30 dias de suporte após a entrega'],
     },
     porque: {
