@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://mlkhsnkptlxzjpvkksuo.supabase.co; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://mlkhsnkptlxzjpvkksuo.supabase.co https://yxfkradfwsiyswulbltt.supabase.co; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'none'">
 <script src="../telemetria.js" data-projeto="portfolio"></script>
 <script src="livre.js"></script>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -352,6 +352,9 @@ h1{font-size:clamp(3rem,5.4vw,4.8rem);line-height:.95;letter-spacing:-.015em}
 .espera{font-size:.95rem}
 .btn-gold,[data-theme=light] .btn-gold{background:linear-gradient(180deg,#a7f3d0,#6ee7b7);color:#04261a}
 .btn-gold:hover,[data-theme=light] .btn-gold:hover{background:#a7f3d0;color:#04261a;box-shadow:0 0 24px rgba(110,231,183,.35)}
+.btn[hidden]{display:none!important}
+.btn{letter-spacing:.02em;text-transform:none}
+.pronto .titulo-etapa{text-transform:none}
 @media (min-width:861px){
   .wrap{width:min(1200px,100% - 64px)}
   .retrato{justify-content:center;box-shadow:none;border-radius:0;padding-top:0}
@@ -388,7 +391,7 @@ h1{font-size:clamp(3rem,5.4vw,4.8rem);line-height:.95;letter-spacing:-.015em}
       <ul class="detalhes surge" style="animation-delay:.6s">
         <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="duracao">Cerca de 1 hora</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>Online, pelo Google Meet</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Confirmação por WhatsApp ou e-mail</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span id="confirmacao">Confirmação por WhatsApp ou e-mail</span></li>
       </ul>
       <p class="nota-fuso surge" style="animation-delay:.7s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg>Horário de Brasília</p>
       <ol class="roteiro surge so-novo" style="animation-delay:.75s">
@@ -479,12 +482,14 @@ h1{font-size:clamp(3rem,5.4vw,4.8rem);line-height:.95;letter-spacing:-.015em}
       <!-- 3. pronto -->
       <div class="etapa pronto" id="ePronto" hidden>
         <svg class="anel" viewBox="0 0 86 86" aria-hidden="true"><circle cx="43" cy="43" r="40"/><path d="M29 44l10 10 19-21"/></svg>
-        <h2 class="titulo-etapa" tabindex="-1">Falta só <em>enviar.</em></h2>
+        <h2 class="titulo-etapa" tabindex="-1" id="pTitulo">Falta só <em>enviar.</em></h2>
         <p class="quando-txt" id="pQuando"></p>
-        <p>Escolha por onde mandar o pedido. Eu confirmo o horário e respondo com o link do Meet no <b id="pEmail"></b>.</p>
+        <p id="pTexto">Escolha por onde mandar o pedido. Eu confirmo o horário e respondo com o link do Meet no <b id="pEmail"></b>.</p>
         <div class="acoes">
           <a class="btn btn-gold" id="pZap" target="_blank" rel="noopener">Enviar pelo WhatsApp ↗</a>
           <a class="btn btn-line" id="pMail">Enviar por e-mail ↗</a>
+          <a class="btn btn-gold" id="pMeet" target="_blank" rel="noopener" hidden>Link do Meet ↗</a>
+          <a class="btn btn-line" id="pGoogle" target="_blank" rel="noopener" hidden>Salvar no Google Agenda ↗</a>
         </div>
         <p style="font-size:.85rem"><a href="#" id="pNovo">Escolher outro horário</a></p>
       </div>
@@ -561,6 +566,8 @@ async function carregar() {
   if (!horarios.length) return fechada('A agenda está fechada <em>por enquanto.</em>', 'Novos horários abrem em breve. Enquanto isso, me chame por e-mail que a gente encontra um momento.', false);
   tel('etapa', 'viu-horarios', 1);
   porDia = {}; for (const h of horarios) (porDia[ymd(h.inicio)] ||= []).push(h);
+  $('enviar').querySelector('.rotulo').textContent = rotuloEnviar();
+  $('confirmacao').textContent = window.agendaLivre.modo() === 'auto' ? 'Convite com link do Meet por e-mail' : 'Confirmação por WhatsApp ou e-mail';
   const min = Math.round((new Date(horarios[0].fim) - new Date(horarios[0].inicio)) / 6e4);
   $('duracao').textContent = min === 60 ? 'Cerca de 1 hora' : min > 60 ? `Cerca de ${(min / 60).toLocaleString('pt-BR')} horas` : `${min} minutos`;
   meses = [...new Set(Object.keys(porDia).map(d => d.slice(0, 7)))].sort();
@@ -634,19 +641,37 @@ $('f').onsubmit = async ev => {
   const b = $('enviar'); b.disabled = true; b.classList.add('carregando'); b.querySelector('.rotulo').textContent = 'Preparando…'; $('avisoGeral').textContent = '';
   try {
     const r = await chamar({ acao: 'reservar', inicio: escolhido.inicio, nome: d.nome.trim(), email: d.email.trim(), telefone: d.telefone.trim(), empresa: d.empresa.trim(), mensagem, site: d.site, cliente: perfil === 'cliente' });
-    confirmado({ ...escolhido, ...(r.inicio ? { inicio: r.inicio, fim: r.fim || escolhido.fim } : {}) }, d.email.trim(), { nome: d.nome.trim(), telefone: d.telefone.trim(), empresa: d.empresa.trim(), mensagem });
+    confirmado({ ...escolhido, ...(r.inicio ? { inicio: r.inicio, fim: r.fim || escolhido.fim } : {}) }, d.email.trim(), { nome: d.nome.trim(), telefone: d.telefone.trim(), empresa: d.empresa.trim(), mensagem, auto: r.auto, meet: r.meet });
   } catch (e) {
     if (e.status === 409 && /indisponível|preenchido/.test(e.message)) {   // alguém pegou antes: volta para a escolha com a lista atualizada
       tel('evento', 'horario-ja-ocupado');
       await carregar(); passo(1); mostrar('eQuando');
       $('horasCol').insertAdjacentHTML('afterbegin', `<p class="aviso-geral" role="alert" style="margin-bottom:1rem">${e.message}</p>`);
     } else { tel('evento', 'erro-ao-confirmar'); $('avisoGeral').textContent = e.message; }
-  } finally { b.disabled = false; b.classList.remove('carregando'); b.querySelector('.rotulo').textContent = 'Continuar →'; }
+  } finally { b.disabled = false; b.classList.remove('carregando'); b.querySelector('.rotulo').textContent = rotuloEnviar(); }
 };
 
 // ---- 3. pronto ----
 function confirmado(h, email, d) {
   const quando = `${fmt(h.inicio, { weekday: 'long', day: 'numeric', month: 'long' })}, às ${hora(h.inicio)}`;
+  ['pZap', 'pMail', 'pMeet', 'pGoogle'].forEach(id => $(id).hidden = true);
+  if (d.auto) {   // agenda automática: já está marcado, com evento e e-mail
+    const z = x => new Date(x).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+    $('pTitulo').innerHTML = 'Conversa <em>marcada.</em>';
+    $('pTexto').innerHTML = 'A confirmação com o link do Meet foi para o <b id="pEmail"></b>. Lá também tem o link para remarcar ou cancelar.';
+    if (d.meet) { $('pMeet').hidden = false; $('pMeet').href = d.meet; }
+    $('pGoogle').hidden = false;
+    $('pGoogle').href = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({ action: 'TEMPLATE', text: TITULO[perfil] + ' · João Groote', dates: `${z(h.inicio)}/${z(h.fim)}`, details: d.meet ? 'Google Meet: ' + d.meet : '', location: d.meet || 'Google Meet' });
+    $('pGoogle').className = d.meet ? 'btn btn-line' : 'btn btn-gold';
+    $('pQuando').textContent = quando; $('pEmail').textContent = email;
+    passo(3); document.querySelectorAll('#passos span').forEach(s => s.className = 'feito'); document.querySelectorAll('#passos i').forEach(i => i.classList.add('cheio'));
+    $('pNovo').parentElement.hidden = true;
+    tel('etapa', 'confirmou', 5); tel('goal', 'agendou', { canal: 'automatico' });
+    return mostrar('ePronto');
+  }
+  $('pTitulo').innerHTML = 'Falta só <em>enviar.</em>';
+  $('pTexto').innerHTML = 'Escolha por onde mandar o pedido. Eu confirmo o horário e respondo com o link do Meet no <b id="pEmail"></b>.';
+  $('pMail').hidden = false; $('pNovo').parentElement.hidden = false;
   const dados = [`Nome: ${d.nome}`, `E-mail: ${email}`, d.telefone && `WhatsApp: ${d.telefone}`, d.empresa && `Empresa: ${d.empresa}`].filter(Boolean).join('\n');
   const txt = [`Olá, João! Quero marcar uma ${TITULO[perfil].toLowerCase()}: ${quando} (horário de Brasília).`, dados, d.mensagem].filter(Boolean).join('\n\n');
   $('pZap').hidden = !WHATSAPP; $('pZap').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(txt)}`;
@@ -661,6 +686,7 @@ function confirmado(h, email, d) {
 $('fMail').href = `mailto:${EMAIL}`;
 $('pZap').onclick = () => tel('goal', 'agendou', { canal: 'whatsapp' });   // a conversão: o pedido saiu
 $('pMail').onclick = () => tel('goal', 'agendou', { canal: 'email' });
+const rotuloEnviar = () => window.agendaLivre.modo() === 'auto' ? 'Confirmar conversa →' : 'Continuar →';
 $('pNovo').onclick = ev => { ev.preventDefault(); carregar(); };
 $('fTentar').onclick = carregar;
 carregar();
