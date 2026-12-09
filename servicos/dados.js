@@ -5,11 +5,11 @@ window.SERVICOS = {
     nome: 'Criação de Sites', mock: 'site',
     titulo: ['Criação de sites', 'profissionais', 'que trabalham pelo seu negócio'],
     lead: 'Sites rápidos, que funcionam bem no celular e estão prontos para o Google, planejados a partir do seu objetivo, e não de um template genérico. Do briefing à publicação, com quem programa há mais de 10 anos.',
-    numeros: [['Experiência', '10+ anos'], ['Investimento', 'a partir de R$ 1.200'], ['Atendimento', 'Online, todo o Brasil'], ['Entrega', 'SEO técnico incluso']],
+    numeros: [['Experiência', '10+ anos'], ['Investimento', 'a partir de R$ 2.500'], ['Atendimento', 'Online, todo o Brasil'], ['Entrega', 'SEO técnico incluso']],
     selos: [['busca', '1ª página', 'pronto para o Google'], ['velocidade', '98/100', 'Performance']],
     resumo: {
       titulo: 'O que você recebe ao criar um site comigo',
-      texto: 'Um <b>site profissional sob medida</b>, que se adapta a celular, tablet e computador, com <b>SEO técnico</b> aplicado desde o código, carregamento rápido, certificado de segurança (HTTPS) e integração com WhatsApp, Google Analytics e Search Console. Projetos a partir de <b>R$ 1.200</b>, com prazo médio de <b>2 a 4 semanas</b> e atendimento online para qualquer cidade do Brasil.',
+      texto: 'Um <b>site profissional sob medida</b>, que se adapta a celular, tablet e computador, com <b>SEO técnico</b> aplicado desde o código, carregamento rápido, certificado de segurança (HTTPS) e integração com WhatsApp, Google Analytics e Search Console. Projetos a partir de <b>R$ 2.500</b>, com prazo médio de <b>2 a 4 semanas</b> e atendimento online para qualquer cidade do Brasil.',
       lista: ['Design exclusivo para a sua marca', 'Domínio e acessos no seu nome', 'Painel para editar os textos, quando precisar', '30 dias de suporte após a publicação'],
     },
     porque: {
