@@ -6,7 +6,10 @@
   <meta name="robots" content="noindex">
   <meta name="referrer" content="no-referrer">
   <title>Painel — João Groote</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://yxfkradfwsiyswulbltt.supabase.co">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://yxfkradfwsiyswulbltt.supabase.co; manifest-src 'self'; worker-src 'self'">
+  <meta name="theme-color" content="#050807">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icone-192.png">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500&amp;family=Newsreader:opsz,wght@6..72,400&amp;display=swap">
   <link rel="stylesheet" href="../estilo.css">
@@ -60,6 +63,7 @@
     <div id="area" hidden>
       <div class="painel-abas" role="tablist" aria-label="Seções do painel">
         <button class="btn btn-ghost" id="aba-funil" type="button" role="tab" aria-controls="funil" aria-selected="false" tabindex="-1">Funil</button>
+        <button class="btn btn-ghost" id="aba-clientes" type="button" role="tab" aria-controls="clientes" aria-selected="false" tabindex="-1">Clientes</button>
         <button class="btn btn-ghost" id="aba-links" type="button" role="tab" aria-controls="links" aria-selected="false" tabindex="-1">Links</button>
         <button class="btn btn-ghost" id="aba-telemetria" type="button" role="tab" aria-controls="telemetria" aria-selected="false" tabindex="-1">Telemetria</button>
         <button class="btn btn-ghost" id="aba-agenda" type="button" role="tab" aria-controls="agenda" aria-selected="false" tabindex="-1">Agenda</button>
@@ -68,6 +72,18 @@
         <div class="painel-linha"><h2>Funil</h2><button class="btn primeiro" id="novo-lead" type="button">Novo lead</button></div>
         <p id="funil-status" role="status"></p>
         <div id="funil-dados"></div>
+      </section>
+      <section id="clientes" role="tabpanel" aria-labelledby="aba-clientes" hidden>
+        <div id="clientes-topo" class="painel-linha">
+          <h2>Clientes</h2>
+          <button class="btn primeiro" id="novo-cliente" type="button">Novo cliente</button>
+        </div>
+        <div id="clientes-filtros" class="painel-acoes">
+          <label>Buscar clientes<input id="buscar-cliente" type="search" placeholder="Nome, empresa ou e-mail"></label>
+          <label>Status<select id="status-cliente"></select></label>
+        </div>
+        <p id="clientes-status" role="status"></p>
+        <div id="clientes-dados"></div>
       </section>
       <section id="links" role="tabpanel" aria-labelledby="aba-links" hidden>
         <div class="painel-linha"><h2>Links</h2><div class="painel-acoes"><a class="btn" href="../links/" target="_blank" rel="noopener">Ver página pública</a><button class="btn primeiro" id="novo-link" type="button">Novo link</button></div></div>
@@ -81,6 +97,18 @@
       </section>
       <section id="agenda" role="tabpanel" aria-labelledby="aba-agenda" hidden>
         <h2>Agenda</h2>
+        <section class="painel-caixa" aria-labelledby="avisos-titulo">
+          <h3 id="avisos-titulo">Avisos neste aparelho</h3>
+          <p id="avisos-ios" hidden>No Safari, toque em Compartilhar → Adicionar à Tela de Início. Depois, abra o painel pelo ícone e ative os avisos. Disponível a partir do iOS 16.4.</p>
+          <p id="avisos-estado" role="status"></p>
+          <p id="avisos-erro" class="painel-erro" role="alert"></p>
+          <div class="painel-acoes">
+            <button class="btn primeiro" id="ativar-avisos" type="button" hidden>Ativar avisos</button>
+            <button class="btn" id="testar-avisos" type="button" hidden>Enviar aviso de teste</button>
+            <button class="btn" id="desativar-avisos" type="button" hidden>Desativar</button>
+            <button class="btn" id="recarregar-avisos" type="button" hidden>Tentar novamente</button>
+          </div>
+        </section>
       <section id="conversas" class="painel-caixa">
         <p id="conversas-erro" class="painel-erro" role="alert"></p>
         <p id="conversas-status" role="status"></p>
@@ -113,6 +141,18 @@
         <div id="editor-campos"></div>
         <p id="editor-erro" class="painel-erro" role="alert"></p>
         <button class="btn primeiro" type="submit">Salvar</button>
+      </form>
+    </dialog>
+
+    <dialog id="excluir-cliente" class="painel-caixa" aria-labelledby="excluir-cliente-titulo" aria-describedby="excluir-cliente-aviso">
+      <form id="excluir-cliente-form">
+        <h2 id="excluir-cliente-titulo">Excluir cliente?</h2>
+        <p id="excluir-cliente-aviso"></p>
+        <p id="excluir-cliente-erro" class="painel-erro" role="alert"></p>
+        <div class="painel-acoes">
+          <button class="btn" id="manter-cliente" type="button" autofocus>Manter cliente</button>
+          <button class="btn painel-perigo" type="submit">Confirmar exclusão</button>
+        </div>
       </form>
     </dialog>
 

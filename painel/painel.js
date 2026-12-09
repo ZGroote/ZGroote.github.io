@@ -1,12 +1,15 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm';
+import { prepararAvisos } from './avisos.js';
 const SUPABASE_URL = 'https://yxfkradfwsiyswulbltt.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_7SJ4MC0czCZX_V7bsOdaLg_RIJquDZ0';
-const abas = ['funil', 'links', 'telemetria', 'agenda'];
+const abas = ['funil', 'clientes', 'links', 'telemetria', 'agenda'];
+const areasDeDados = { funil: 'o funil', clientes: 'os clientes', links: 'os links', telemetria: 'a telemetria' };
 
 const tipoLink = new URLSearchParams(location.hash.slice(1)).get('type');
 const linkDeSenha = tipoLink === 'invite' || tipoLink === 'recovery';
 const cliente = createClient(SUPABASE_URL, SUPABASE_KEY);
 const { auth } = cliente;
+const avisos = prepararAvisos({ url: SUPABASE_URL + '/functions/v1/avisos', chave: SUPABASE_KEY, auth });
 const $ = id => document.getElementById(id);
 const texto = (id, valor = '') => { $(id).textContent = valor; };
 const dias = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
@@ -31,7 +34,12 @@ function fecharArea() {
   $('area').hidden = true;
   dialogo.close();
   $('editor').close();
-  for (const id of abas.slice(0, 3)) {
+  fichaId = null;
+  listaClientes = null;
+  $('excluir-cliente').close();
+  $('buscar-cliente').value = $('status-cliente').value = '';
+  for (const id of Object.keys(areasDeDados)) {
+    delete requisicoes[id];
     $(id + '-dados').replaceChildren();
     texto(id + '-status');
   }
@@ -240,14 +248,20 @@ function selecionarAba(id, foco = false) {
   if (foco) $('aba-' + id).focus();
   if (!mudou && id !== 'agenda') return;
   if (id === 'funil') void carregar('funil', carregarFunil);
+  if (id === 'clientes') return abrirClientes(fichaId, foco && Boolean(fichaId));
   if (id === 'links') void carregar('links', carregarLinks);
   if (id === 'telemetria') void carregarTelemetria();
   if (id === 'agenda' && !agendaCarregada) {
     agendaCarregada = true;
     void executar('conversas-erro', [], carregarConversas, 'Não foi possível carregar as conversas.');
     void executar('faixas-erro', [], carregarFaixas, 'Não foi possível carregar a disponibilidade.');
+    void avisos.atualizar();
   }
 }
+
+window.addEventListener('hashchange', () => {
+  if (autorizado && location.hash === '#agenda') selecionarAba('agenda', true);
+});
 
 for (const [indice, id] of abas.entries()) {
   const aba = $('aba-' + id);
@@ -413,7 +427,7 @@ async function carregar(id, buscar) {
     texto(id + '-status', aviso);
   } catch {
     if (!atual()) return;
-    texto(id + '-status', 'Não foi possível carregar ' + ({ funil: 'o funil', links: 'os links', telemetria: 'a telemetria' })[id] + '.');
+    texto(id + '-status', 'Não foi possível carregar ' + areasDeDados[id] + '.');
     alvo.replaceChildren(botao('Tentar novamente', () => carregar(id, buscar)));
   } finally {
     if (atual()) alvo.removeAttribute('aria-busy');
@@ -465,7 +479,7 @@ formulario.addEventListener('submit', e => {
 async function gravar(tabela, id, valores) {
   const consulta = cliente.from(tabela);
   const operacao = id ? consulta.update(valores).eq('id', id) : consulta.insert(valores);
-  extrair(await operacao.select('id').single());
+  return extrair(await operacao.select('id').single()).id;
 }
 
 function editarLead(lead = {}) {
@@ -511,6 +525,9 @@ async function moverLead(lead, etapa) {
 
 async function carregarFunil() {
   const leads = extrair(await cliente.from('leads').select('*,conversas(inicio)').order('criado_em', { ascending: false }));
+  const fechados = leads.filter(lead => lead.etapa === 'fechado').map(lead => lead.id);
+  const vinculados = fechados.length ? await cliente.from('clientes').select('id,lead_id').in('lead_id', fechados) : {};
+  const porLead = new Map((vinculados.data ?? []).map(item => [item.lead_id, item.id]));
   const quadro = elemento('div', '', 'quadro');
   for (const [etapa, rotulo] of Object.entries(etapas)) {
     const coluna = elemento('section', '', 'coluna');
@@ -551,6 +568,11 @@ async function carregarFunil() {
       const editarBotao = botao('Editar', () => editarLead(lead));
       editarBotao.setAttribute('aria-label', 'Editar lead ' + lead.nome);
       card.append(select, editarBotao);
+      if (etapa === 'fechado') {
+        const id = porLead.get(lead.id);
+        const converter = botao(id ? 'Abrir cliente' : 'Virar cliente', () => void converterLead(lead, converter));
+        card.append(converter);
+      }
       coluna.append(card);
     }
     quadro.append(coluna);
@@ -565,6 +587,245 @@ function enderecoWeb(valor) {
   } catch { /* O formulário informa quando o endereço é inválido. */ }
   return null;
 }
+
+const estadosCliente = { ativo: 'Ativo', pausado: 'Pausado', encerrado: 'Encerrado' };
+const estadosProjeto = { proposta: 'Proposta', 'em andamento': 'Em andamento', entregue: 'Entregue', suporte: 'Suporte', cancelado: 'Cancelado' };
+const tiposRegistro = { nota: 'Nota', reuniao: 'Reunião', pagamento: 'Pagamento', entrega: 'Entrega' };
+const dadosCliente = [
+  ['nome', 'Nome', 'text'], ['empresa', 'Empresa', 'text'], ['documento', 'CPF ou CNPJ', 'text'],
+  ['email', 'E-mail', 'email'], ['telefone', 'Telefone', 'tel'], ['endereco', 'Endereço', 'text'],
+  ['cidade', 'Cidade', 'text'], ['site', 'Site', 'text'], ['instagram', 'Instagram', 'text'], ['notas', 'Notas', 'textarea'],
+];
+const maisNovos = itens => [...itens].sort((a, b) => Date.parse(b.criado_em) - Date.parse(a.criado_em));
+const dadosDoFormulario = campos => Object.fromEntries(Object.entries(campos).map(([chave, valor]) => [chave, valor.trim() || null]));
+const dialogoExclusao = $('excluir-cliente');
+let fichaId = null;
+let listaClientes = null;
+let convertendo = false;
+
+$('status-cliente').append(...opcoes(estadosCliente, 'Todos'));
+$('buscar-cliente').addEventListener('input', filtrarClientes);
+$('status-cliente').addEventListener('change', filtrarClientes);
+$('novo-cliente').addEventListener('click', () => editarCliente());
+
+async function abrirClientes(id = fichaId, focar = false) {
+  fichaId = id;
+  $('clientes-topo').hidden = $('clientes-filtros').hidden = Boolean(id);
+  await carregar('clientes', id ? () => carregarFicha(id) : carregarClientes);
+  if (focar && abaAtual === 'clientes') ($('ficha-titulo') || $('buscar-cliente')).focus();
+}
+
+async function carregarClientes() {
+  listaClientes = null;
+  const itens = extrair(await cliente.from('clientes')
+    .select('id,nome,empresa,email,status,projetos(titulo,status,criado_em),registros(tipo,valor)').order('nome').order('id'));
+  if (!autorizado || fichaId) return { conteudo: document.createDocumentFragment() };
+  listaClientes = itens;
+  return resultadoClientes();
+}
+
+function normalizarBusca(texto) {
+  return texto.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+}
+
+function resultadoClientes() {
+  const busca = normalizarBusca($('buscar-cliente').value.trim());
+  const status = $('status-cliente').value;
+  const itens = listaClientes.filter(item => (!status || item.status === status) &&
+    [item.nome, item.empresa, item.email].some(valor => normalizarBusca(valor || '').includes(busca)));
+  const lista = elemento('ul', '', 'painel-caixa painel-lista');
+  for (const item of itens) {
+    const projetos = maisNovos(item.projetos ?? []);
+    const atual = projetos.find(projeto => projeto.status === 'em andamento') ?? projetos.find(projeto => projeto.status === 'suporte')
+      ?? projetos.find(projeto => projeto.status === 'proposta');
+    const recebido = (item.registros ?? []).reduce((total, r) => total + (r.tipo === 'pagamento' ? Number(r.valor ?? 0) : 0), 0);
+    const linha = elemento('li', '', 'cliente-linha');
+    const abrir = botao(item.nome, () => abrirClientes(item.id, true));
+    linha.append(abrir, elemento('span', item.empresa || '—'), elemento('span', estadosCliente[item.status]),
+      elemento('span', atual ? 'Projeto: ' + atual.titulo : 'Sem projeto atual', 'muted'),
+      elemento('span', 'Recebido: ' + moeda.format(recebido), 'numero'));
+    lista.append(linha);
+  }
+  const contagem = `${itens.length} de ${listaClientes.length} clientes`;
+  return { conteudo: itens.length ? lista : document.createDocumentFragment(),
+    aviso: itens.length ? contagem : contagem + (listaClientes.length ? ' · Nenhum resultado.' : ' · Nenhum cliente cadastrado.') };
+}
+
+function filtrarClientes() {
+  if (fichaId || !listaClientes || $('clientes-dados').hasAttribute('aria-busy')) return;
+  const { conteudo, aviso } = resultadoClientes();
+  $('clientes-dados').replaceChildren(conteudo);
+  texto('clientes-status', aviso);
+}
+
+async function converterLead(lead, controle) {
+  if (convertendo) return;
+  convertendo = true;
+  try {
+    await executar('funil-status', [controle], async () => {
+      const vinculo = async () => extrair(await cliente.from('clientes').select('id').eq('lead_id', lead.id).limit(1).maybeSingle());
+      let id = (await vinculo())?.id;
+      if (!id) {
+        const { nome, empresa, email, telefone, notas } = lead;
+        try {
+          // A chave primária evita duplicar a conversão feita em dois aparelhos.
+          id = await gravar('clientes', null, { id: lead.id, lead_id: lead.id, nome, empresa, email, telefone, notas });
+        } catch (erro) {
+          if (erro.code !== '23505') throw erro;
+          id = (await vinculo())?.id;
+          if (!id) throw erro;
+        }
+      }
+      if (!autorizado) return;
+      fichaId = id;
+      if (abaAtual === 'clientes') await abrirClientes(id, true);
+      else await selecionarAba('clientes', true);
+    }, 'Não foi possível abrir ou criar o cliente. Tente novamente.');
+  } finally { convertendo = false; }
+}
+
+function editarCliente(item = {}) {
+  editar(item.id ? 'Editar dados do cliente' : 'Novo cliente', [
+    ...dadosCliente.map(([chave, rotulo, tipo]) => campo(chave, rotulo, tipo, item[chave], chave === 'nome')),
+    campo('status', 'Status', opcoes(estadosCliente), item.status ?? 'ativo'),
+  ], async valores => {
+    const dados = dadosDoFormulario(valores);
+    if (!dados.nome) { texto('editor-erro', 'Informe o nome.'); return; }
+    const id = await gravar('clientes', item.id, dados);
+    if (!autorizado) return;
+    edicao.close();
+    await abrirClientes(id, true);
+  });
+}
+
+async function carregarFicha(id) {
+  const item = extrair(await cliente.from('clientes').select('*,projetos(*),registros(*)').eq('id', id).single());
+  const ficha = elemento('div', '', 'ficha');
+  const topo = elemento('div', '', 'painel-linha');
+  const titulo = elemento('h2', item.nome);
+  titulo.id = 'ficha-titulo';
+  titulo.tabIndex = -1;
+  topo.append(titulo, botao('Voltar à lista', () => abrirClientes(null, true)));
+  const dados = elemento('section', '', 'painel-caixa');
+  const acoes = elemento('div', '', 'painel-acoes');
+  acoes.append(botao('Editar dados', () => editarCliente(item)), botao('Excluir cliente', () => {
+    texto('excluir-cliente-aviso', `Excluir ${item.nome}? Os projetos e registros desta ficha também serão excluídos.`);
+    texto('excluir-cliente-erro');
+    dialogoExclusao.showModal();
+  }));
+  const detalhes = elemento('dl', '', 'ficha-dados');
+  for (const [chave, rotulo] of dadosCliente) {
+    if (chave !== 'nome' && item[chave]) detalhes.append(elemento('dt', rotulo), elemento('dd', item[chave]));
+  }
+  detalhes.append(elemento('dt', 'Status'), elemento('dd', estadosCliente[item.status]));
+  dados.append(elemento('h3', 'Dados'), detalhes, acoes);
+  ficha.append(topo, dados, renderizarProjetos(item), renderizarHistorico(item));
+  return { conteudo: ficha };
+}
+
+function dataProjeto(iso) {
+  return iso.split('-').reverse().join('/');
+}
+
+function renderizarProjetos(item) {
+  const secao = elemento('section', '', 'painel-caixa');
+  const topo = elemento('div', '', 'painel-linha');
+  topo.append(elemento('h3', 'Projetos'), botao('Adicionar projeto', () => editarProjeto(item.id)));
+  secao.append(topo);
+  const lista = elemento('ul', '', 'painel-lista');
+  for (const projeto of maisNovos(item.projetos ?? [])) {
+    const linha = elemento('li');
+    const resumo = [estadosProjeto[projeto.status], servicos[projeto.servico], projeto.valor == null ? '' : moeda.format(projeto.valor),
+      projeto.inicio && 'Início: ' + dataProjeto(projeto.inicio), projeto.entrega && 'Entrega: ' + dataProjeto(projeto.entrega)].filter(Boolean);
+    linha.append(elemento('strong', projeto.titulo), elemento('p', resumo.join(' · '), 'muted'));
+    for (const textoLink of (projeto.links ?? '').split(/\r?\n/)) {
+      const url = enderecoWeb(textoLink.trim());
+      if (!url?.startsWith('https://')) continue;
+      const a = elemento('a', textoLink.trim());
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      linha.append(a);
+    }
+    if (projeto.notas) linha.append(elemento('p', projeto.notas));
+    const editarBotao = botao('Editar projeto', () => editarProjeto(item.id, projeto));
+    editarBotao.setAttribute('aria-label', 'Editar projeto ' + projeto.titulo);
+    linha.append(editarBotao);
+    lista.append(linha);
+  }
+  secao.append(lista.childElementCount ? lista : elemento('p', 'Nenhum projeto cadastrado.', 'muted'));
+  return secao;
+}
+
+function editarProjeto(clienteId, projeto = {}) {
+  editar(projeto.id ? 'Editar projeto' : 'Adicionar projeto', [
+    campo('titulo', 'Título', 'text', projeto.titulo, true),
+    campo('servico', 'Serviço', opcoes(servicos, 'Selecione'), projeto.servico),
+    campo('valor', 'Valor (R$)', 'number', projeto.valor),
+    campo('inicio', 'Início', 'date', projeto.inicio),
+    campo('entrega', 'Entrega', 'date', projeto.entrega),
+    campo('status', 'Status', opcoes(estadosProjeto), projeto.status ?? 'em andamento'),
+    campo('links', 'Links (um endereço HTTPS por linha)', 'textarea', projeto.links),
+    campo('notas', 'Notas', 'textarea', projeto.notas),
+  ], async valores => {
+    const dados = dadosDoFormulario(valores);
+    if (!dados.titulo) { texto('editor-erro', 'Informe o título.'); return; }
+    await gravar('projetos', projeto.id, { ...dados, cliente_id: clienteId });
+    if (!autorizado) return;
+    edicao.close();
+    await abrirClientes(clienteId, true);
+  });
+}
+
+function renderizarHistorico(item) {
+  const secao = elemento('section', '', 'painel-caixa');
+  const form = elemento('form', '', 'registro-form');
+  const tipo = campo('tipo', 'Tipo', opcoes(tiposRegistro), 'nota');
+  const valor = campo('valor', 'Valor (R$)', 'number');
+  valor.hidden = true;
+  tipo.addEventListener('change', () => { valor.hidden = form.elements.tipo.value !== 'pagamento'; });
+  const salvar = elemento('button', 'Adicionar registro', 'btn primeiro');
+  const erro = elemento('p', '', 'painel-erro');
+  erro.id = 'registro-erro';
+  erro.setAttribute('role', 'alert');
+  form.append(tipo, campo('texto', 'Texto', 'textarea', '', true), valor, erro, salvar);
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const dados = dadosDoFormulario(Object.fromEntries(new FormData(form)));
+    if (!dados.texto) { texto(erro.id, 'Escreva o registro.'); return; }
+    void executar(erro.id, [...form.elements], async () => {
+      await gravar('registros', null, { ...dados, cliente_id: item.id, valor: dados.tipo === 'pagamento' ? dados.valor : null });
+      if (!autorizado) return;
+      form.reset();
+      await abrirClientes(item.id, true);
+    }, 'Não foi possível adicionar o registro.');
+  });
+  const lista = elemento('ol', '', 'painel-lista');
+  for (const registro of maisNovos(item.registros ?? [])) {
+    const linha = elemento('li');
+    const data = elemento('time', dataBrasilia(registro.criado_em, { dateStyle: 'short', timeStyle: 'short' }), 'muted');
+    data.dateTime = registro.criado_em;
+    linha.append(elemento('strong', tiposRegistro[registro.tipo]), data, elemento('p', registro.texto));
+    if (registro.tipo === 'pagamento' && registro.valor != null) linha.append(elemento('span', moeda.format(registro.valor), 'numero'));
+    lista.append(linha);
+  }
+  secao.append(elemento('h3', 'Histórico'), form, lista.childElementCount ? lista : elemento('p', 'Nenhum registro.', 'muted'));
+  return secao;
+}
+
+$('manter-cliente').addEventListener('click', () => dialogoExclusao.close());
+dialogoExclusao.addEventListener('cancel', e => {
+  if ($('manter-cliente').disabled) e.preventDefault();
+});
+$('excluir-cliente-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const id = fichaId;
+  void executar('excluir-cliente-erro', [...e.currentTarget.elements], async () => {
+    extrair(await cliente.from('clientes').delete().eq('id', id).select('id').single());
+    dialogoExclusao.close();
+    if (autorizado) await abrirClientes(null, true);
+  }, 'Não foi possível excluir o cliente.');
+});
 
 let links = [];
 function editarLink(item = {}) {

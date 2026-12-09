@@ -50,6 +50,17 @@
 .lead-card p, .numero { font-size: .85rem; }
 .numero { font-family: var(--mono); color: var(--acc); }
 .muted { color: var(--mute); }
+.ficha, .registro-form { display: grid; gap: 14px; }
+.ficha-dados { display: grid; grid-template-columns: minmax(85px, auto) minmax(0, 1fr); gap: 6px 16px; }
+.ficha-dados dt { color: var(--mute); }
+.ficha-dados dd { margin: 0; white-space: pre-wrap; }
+.painel-lista .btn { justify-self: start; }
+#clientes-filtros label { flex: 1 1 180px; }
+#buscar-cliente { max-width: 420px; }
+#status-cliente { max-width: 220px; }
+@media (min-width: 900px) {
+  .painel-lista .cliente-linha { grid-template-columns: 1.2fr 1fr .6fr 1.3fr 1fr; align-items: center; }
+}
 .indicadores, .tabelas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 12px; }
 .indicador { font: 400 2.75rem/1 var(--serif); color: var(--acc); }
 .relatorio svg { width: 100%; color: var(--acc); }
