@@ -17,9 +17,9 @@ export function prepararAvisos({ url, chave, auth }) {
   if ('serviceWorker' in navigator) void registrar().catch(() => {});
 
   async function api(dados) {
-    const { data, error } = await auth.getSession();
-    if (error || !data.session) throw new Error('Sessão indisponível.');
-    const headers = { apikey: chave, Authorization: 'Bearer ' + data.session.access_token };
+    const sessao = window.sessaoFresca ? await window.sessaoFresca() : (await auth.getSession()).data.session;
+    if (!sessao) throw new Error('Sessão indisponível.');
+    const headers = { apikey: chave, Authorization: 'Bearer ' + sessao.access_token };
     const resposta = await fetch(url, dados ? {
       method: 'POST',
       headers: { ...headers, 'Content-Type': 'application/json' },

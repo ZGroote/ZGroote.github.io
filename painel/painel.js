@@ -26,6 +26,16 @@ let redefinirSenha = linkDeSenha;
 const senhaPendente = 'painel:definir-senha';
 let corte, pagina = 0, cancelarId;
 
+// Renova o token com folga: se o relógio do aparelho estiver atrasado, o token já venceu no servidor
+// enquanto o navegador acha que ainda vale (dava 401 no painel e na telemetria).
+// ponytail: margem fixa de 10 min; aparelho com relógio mais de 10 min atrasado ainda falha.
+async function sessaoFresca() {
+  const { session } = extrair(await auth.getSession());
+  if (!session || session.expires_at * 1000 - Date.now() > 10 * 60e3) return session;
+  return extrair(await auth.refreshSession()).session;
+}
+window.sessaoFresca = sessaoFresca;
+
 function extrair({ data, error }) {
   if (error) throw error;
   return data;
@@ -138,12 +148,18 @@ async function sessaoEm(acao, controles = [], mensagem) {
 }
 
 async function restaurar(foco = false) {
-  const resultado = await auth.getSession();
+  const resultado = redefinirSenha ? await auth.getSession() : await sessaoFresca().then(session => ({ data: { session }, error: null }), error => ({ data: { session: null }, error }));
   if (redefinirSenha && location.hash) history.replaceState(history.state, '', location.pathname + location.search);
   if (redefinirSenha && (resultado.error || !resultado.data.session)) {
     redefinirSenha = false;
     await abrirSessao(null, true);
     texto('erro-sessao', 'O link expirou ou é inválido. Solicite outro em “Esqueci minha senha”.');
+    return;
+  }
+  if (!redefinirSenha && resultado.error) {   // não deu para renovar: volta ao login em vez de travar no erro
+    await auth.signOut({ scope: 'local' }).catch(() => {});
+    await abrirSessao(null, true);
+    texto('erro-sessao', 'Sua sessão expirou. Entre de novo.');
     return;
   }
   const { session } = extrair(resultado);
@@ -241,6 +257,7 @@ auth.onAuthStateChange((evento, atual) => {
 let abaAtual;
 let agendaCarregada = false;
 function selecionarAba(id, foco = false) {
+  if (autorizado) sessaoFresca().catch(() => {});
   const mudou = abaAtual !== id;
   abaAtual = id;
   for (const nome of abas) {
@@ -999,7 +1016,7 @@ function funilAgenda(etapasAgenda) {
 }
 
 async function buscarTelemetria(diasRelatorio) {
-  const atual = extrair(await auth.getSession()).session;
+  const atual = await sessaoFresca();
   if (!atual) throw new Error('Sessão encerrada.');
   const resposta = await fetch(SUPABASE_URL + '/functions/v1/telemetria?dias=' + diasRelatorio, {
     headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + atual.access_token },
