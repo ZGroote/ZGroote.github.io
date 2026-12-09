@@ -1,7 +1,6 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm';
 const SUPABASE_URL = 'https://yxfkradfwsiyswulbltt.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_7SJ4MC0czCZX_V7bsOdaLg_RIJquDZ0';
-const GOOGLE_URL = SUPABASE_URL + '/functions/v1/google';
 const abas = ['funil', 'links', 'telemetria', 'agenda'];
 
 const tipoLink = new URLSearchParams(location.hash.slice(1)).get('type');
@@ -15,7 +14,7 @@ const campos = 'id,inicio,fim,nome,email,empresa,mensagem,meet_url,status,criado
 const dataBrasilia = (iso, opcoes) => new Date(iso).toLocaleString('pt-BR', { ...opcoes, timeZone: 'America/Sao_Paulo' });
 const tamanhoPagina = 20;
 const dialogo = $('cancelamento');
-let sessao, fator, autorizado = false, ocupado = false, conectado = false;
+let sessao, fator, autorizado = false, ocupado = false;
 let redefinirSenha = linkDeSenha;
 const senhaPendente = 'painel:definir-senha';
 let corte, pagina = 0, cancelarId;
@@ -39,8 +38,7 @@ function fecharArea() {
   cancelarId = null;
   for (const id of ['proximas', 'historico', 'faixas']) $(id).replaceChildren();
   $('nova-faixa').reset();
-  $('google-acao').hidden = true;
-  for (const id of ['google-status', 'google-erro', 'conversas-erro', 'faixas-erro', 'conversas-status', 'faixas-status']) texto(id);
+  for (const id of ['conversas-erro', 'faixas-erro', 'conversas-status', 'faixas-status']) texto(id);
 }
 
 function exibir(id, foco = false) {
@@ -248,7 +246,6 @@ function selecionarAba(id, foco = false) {
     agendaCarregada = true;
     void executar('conversas-erro', [], carregarConversas, 'Não foi possível carregar as conversas.');
     void executar('faixas-erro', [], carregarFaixas, 'Não foi possível carregar a disponibilidade.');
-    void executar('google-erro', [], carregarGoogle, 'Não foi possível acessar o Google Agenda.');
   }
 }
 
@@ -289,9 +286,12 @@ function itemConversa(conversa, futura) {
   if (conversa.mensagem) li.append(elemento('p', conversa.mensagem));
   if (conversa.status === 'cancelada') li.append(elemento('p', 'Cancelada', 'muted'));
   const acoes = elemento('div', '', 'painel-acoes');
-  if (/^https:\/\/meet\.google\.com\//i.test(conversa.meet_url || '')) {
-    const link = elemento('a', 'Entrar no Meet', 'btn btn-ghost');
-    link.href = conversa.meet_url;
+  const chamada = enderecoWeb(conversa.meet_url);
+  if (chamada?.startsWith('https://')) {
+    const link = elemento('a', 'Entrar na chamada', 'btn btn-ghost');
+    link.href = chamada;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
     acoes.append(link);
   }
   if (futura) {
@@ -348,7 +348,7 @@ dialogo.addEventListener('close', () => {
       await carregarConversas('A conversa já foi alterada. Confira a lista atualizada.');
       return;
     }
-    await carregarConversas('Conversa cancelada. Apague manualmente o compromisso no Google Agenda.');
+    await carregarConversas('Conversa cancelada.');
   });
 });
 
@@ -389,50 +389,6 @@ formFaixa.addEventListener('submit', e => {
     await carregarFaixas('Faixa adicionada.');
   });
 });
-
-async function google(acao, extras = {}) {
-  const atual = extrair(await auth.getSession()).session;
-  if (!atual || !autorizado) throw new Error();
-  const resposta = await fetch(GOOGLE_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${atual.access_token}` },
-    body: JSON.stringify({ acao, ...extras }),
-  });
-  const dados = await resposta.json();
-  if (!resposta.ok || dados.erro) throw new Error();
-  return dados;
-}
-
-async function carregarGoogle() {
-  texto('google-status', 'Verificando conexão…');
-  try {
-    const dados = await google('status');
-    if (!autorizado) return;
-    conectado = dados.conectado;
-    texto('google-status', conectado ? `Google conectado: ${dados.email || 'conta autorizada'}` : 'Google Agenda desconectado.');
-    texto('google-acao', conectado ? 'Desconectar Google Agenda' : 'Conectar Google Agenda');
-  } catch (erro) {
-    if (!autorizado) return;
-    texto('google-status');
-    texto('google-acao', 'Verificar conexão novamente');
-    throw erro;
-  } finally {
-    if (autorizado) $('google-acao').hidden = false;
-  }
-}
-
-$('google-acao').addEventListener('click', () => executar('google-erro', [$('google-acao')], async () => {
-  if (!$('google-status').textContent) {
-    await carregarGoogle();
-  } else if (conectado) {
-    await google('desconectar');
-    await carregarGoogle();
-  } else {
-    const destino = new URL((await google('url', { volta: location.origin + location.pathname + '#agenda' })).url);
-    if (destino.origin !== 'https://accounts.google.com') throw new Error();
-    location.assign(destino.href);
-  }
-}, 'Não foi possível acessar o Google Agenda. Tente novamente.'));
 
 const etapas = { novo: 'Novo', conversa: 'Conversa', proposta: 'Proposta', fechado: 'Fechado', perdido: 'Perdido' };
 const origens = { manual: 'Manual', agenda: 'Agenda', whatsapp: 'WhatsApp', indicacao: 'Indicação', site: 'Site' };

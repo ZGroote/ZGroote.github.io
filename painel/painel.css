@@ -68,6 +68,4 @@
 .bio .btn span { font-weight: 400; }
 @media (min-width: 640px) {
   .painel-faixa { grid-template-columns: 1.4fr 1fr 1fr auto; }
-  .painel-google { grid-template-columns: 1fr auto; align-items: center; }
-  .painel-google h2, .painel-google .painel-erro { grid-column: 1 / -1; }
 }

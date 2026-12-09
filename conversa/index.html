@@ -9,7 +9,7 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Primeira conversa | João Groote</title>
-<meta name="description" content="Marque uma conversa com João Groote sobre o sistema do seu negócio. Online, pelo Google Meet.">
+<meta name="description" content="Marque uma conversa com João Groote sobre o sistema do seu negócio. Online, por chamada de vídeo.">
 <meta name="theme-color" content="#060a09">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -106,7 +106,7 @@ h1 em{text-transform:none}
 [data-theme=light] .passos .feito b{color:#f3ece3}
 .passos i.cheio::after{transform:none}
 .etapa{animation:entra .6s cubic-bezier(.2,.8,.2,1)}
-.etapa[hidden]{display:none}
+[hidden]{display:none!important}
 .titulo-etapa{font:400 clamp(1.7rem,3vw,2.2rem)/1.1 var(--serif);margin-bottom:.3rem;outline:none}
 .sub{color:var(--mute);font-size:.88rem;margin-bottom:1.6rem}
 
@@ -390,7 +390,7 @@ h1{font-size:clamp(3rem,5.4vw,4.8rem);line-height:.95;letter-spacing:-.015em}
       <p class="chamada surge so-cliente" style="animation-delay:.5s">Reserve um horário na nossa agenda.</p>
       <ul class="detalhes surge" style="animation-delay:.6s">
         <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="duracao">Cerca de 1 hora</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>Online, pelo Google Meet</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>Online, por chamada de vídeo</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span id="confirmacao">Confirmação por WhatsApp ou e-mail</span></li>
       </ul>
       <p class="nota-fuso surge" style="animation-delay:.7s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg>Horário de Brasília</p>
@@ -416,9 +416,11 @@ h1{font-size:clamp(3rem,5.4vw,4.8rem);line-height:.95;letter-spacing:-.015em}
       </div>
 
       <!-- 1. dia e horário -->
-      <div class="etapa" id="eQuando">
+      <div class="etapa" id="eQuando" hidden>
         <h2 class="titulo-etapa" tabindex="-1">Escolha o melhor momento</h2>
         <p class="sub">Dias com <span style="color:var(--gold)">●</span> têm horários livres. Horário de Brasília.</p>
+        <button class="trocar" id="voltarGerenciar" type="button" hidden>Voltar à conversa</button>
+        <p class="aviso-geral" id="avisoHorarios" role="status"></p>
         <div class="quando">
           <div>
             <div class="cal-topo">
@@ -450,7 +452,7 @@ h1{font-size:clamp(3rem,5.4vw,4.8rem);line-height:.95;letter-spacing:-.015em}
         <form id="f" novalidate>
           <div class="dupla">
             <label class="campo">Seu nome<input name="nome" autocomplete="name" maxlength="120" required><span class="msg"></span></label>
-            <label class="campo">E-mail <span class="opcional">· o convite chega aqui</span><input name="email" type="email" autocomplete="email" inputmode="email" maxlength="160" required><span class="msg"></span></label>
+            <label class="campo">E-mail<input name="email" type="email" autocomplete="email" inputmode="email" maxlength="160" required><span class="msg"></span></label>
           </div>
           <div class="dupla">
             <label class="campo">WhatsApp <span class="opcional">· opcional</span><input name="telefone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" placeholder="(61) 90000-0000"><span class="msg"></span></label>
@@ -484,14 +486,37 @@ h1{font-size:clamp(3rem,5.4vw,4.8rem);line-height:.95;letter-spacing:-.015em}
         <svg class="anel" viewBox="0 0 86 86" aria-hidden="true"><circle cx="43" cy="43" r="40"/><path d="M29 44l10 10 19-21"/></svg>
         <h2 class="titulo-etapa" tabindex="-1" id="pTitulo">Falta só <em>enviar.</em></h2>
         <p class="quando-txt" id="pQuando"></p>
-        <p id="pTexto">Escolha por onde mandar o pedido. Eu confirmo o horário e respondo com o link do Meet no <b id="pEmail"></b>.</p>
+        <p id="pTexto"></p>
         <div class="acoes">
           <a class="btn btn-gold" id="pZap" target="_blank" rel="noopener">Enviar pelo WhatsApp ↗</a>
           <a class="btn btn-line" id="pMail">Enviar por e-mail ↗</a>
-          <a class="btn btn-gold" id="pMeet" target="_blank" rel="noopener" hidden>Link do Meet ↗</a>
-          <a class="btn btn-line" id="pGoogle" target="_blank" rel="noopener" hidden>Salvar no Google Agenda ↗</a>
+          <a class="btn btn-gold" id="pMeet" target="_blank" rel="noopener" hidden>Entrar na chamada</a>
+          <a class="btn btn-line" id="pAgenda" download="conversa-joao-groote.ics" hidden>Salvar na minha agenda</a>
+          <a class="btn btn-line" id="pGerenciar" data-telemetry-mask hidden>Remarcar ou cancelar</a>
         </div>
         <p style="font-size:.85rem"><a href="#" id="pNovo">Escolher outro horário</a></p>
+      </div>
+
+      <div class="etapa fechada" id="eGerenciar" data-telemetry-mask hidden>
+        <h2 class="titulo-etapa" tabindex="-1" id="gTitulo">Sua conversa</h2>
+        <p id="gQuando" class="quando-txt"></p>
+        <p id="gAviso" class="aviso-geral" role="status"></p>
+        <div class="acoes" id="gAcoes" hidden>
+          <a class="btn btn-gold" id="gMeet" target="_blank" rel="noopener" hidden>Entrar na chamada</a>
+          <button class="btn btn-line" id="gRemarcar" type="button">Remarcar</button>
+          <button class="btn btn-line" id="gCancelar" type="button">Cancelar</button>
+        </div>
+        <div id="gConfirmacao" hidden>
+          <p>Quer cancelar esta conversa? O horário será liberado.</p>
+          <div class="acoes">
+            <button class="btn btn-line" id="gManter" type="button">Manter conversa</button>
+            <button class="btn btn-gold" id="gConfirmar" type="button">Confirmar cancelamento</button>
+          </div>
+        </div>
+        <div class="acoes">
+          <button class="btn btn-line" id="gTentar" type="button" hidden>Tentar de novo</button>
+          <a class="btn btn-gold" id="gNova" href="./" hidden>Marcar outra</a>
+        </div>
       </div>
 
       <!-- agenda fechada / erro -->
@@ -514,7 +539,9 @@ h1{font-size:clamp(3rem,5.4vw,4.8rem);line-height:.95;letter-spacing:-.015em}
 const EMAIL = window.agendaLivre.EMAIL, WHATSAPP = window.agendaLivre.WHATSAPP;
 const TZ = 'America/Sao_Paulo', LOCAL = Intl.DateTimeFormat().resolvedOptions().timeZone;
 const $ = id => document.getElementById(id);
-const tel = (f, ...a) => window.Telemetria?.[f]?.(...a);   // funil da agenda (telemetria.js); sem ele, nada acontece
+const parametros = new URLSearchParams(location.search);
+const chave = parametros.get('c');
+const tel = (f, ...a) => { if (chave === null) window.Telemetria?.[f]?.(...a); };
 const fmt = (iso, o, tz = TZ) => new Date(iso).toLocaleString('pt-BR', { timeZone: tz, ...o });
 const ymd = iso => new Date(iso).toLocaleDateString('sv', { timeZone: TZ });          // dia em Brasília
 const hora = (iso, tz) => fmt(iso, { hour: '2-digit', minute: '2-digit' }, tz);
@@ -536,7 +563,7 @@ function escolherPerfil(p) {
   document.title = TITULO[p] + ' | João Groote';
 }
 document.querySelectorAll('.perfil button').forEach(b => b.onclick = () => escolherPerfil(b.dataset.perfil));
-if (new URLSearchParams(location.search).has('cliente')) escolherPerfil('cliente');
+if (parametros.has('cliente')) escolherPerfil('cliente');
 
 const chamar = window.agendaLivre.chamar;
 
@@ -545,7 +572,7 @@ function passo(n) {
   document.querySelectorAll('#passos i').forEach((i, k) => i.classList.toggle('cheio', k + 1 < n));
 }
 function mostrar(id, focar = true) {
-  ['eQuando', 'eDados', 'ePronto', 'eFechada'].forEach(e => $(e).hidden = e !== id);
+  ['eQuando', 'eDados', 'ePronto', 'eFechada', 'eGerenciar'].forEach(e => $(e).hidden = e !== id);
   if (focar) $(id).querySelector('.titulo-etapa')?.focus({ preventScroll: true });
   if (focar && matchMedia('(max-width:860px)').matches) $(id).closest('.painel').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -559,15 +586,32 @@ function esqueleto() {
   $('mes').innerHTML = '<span class="osso" style="display:inline-block;width:150px;height:22px"></span>';
   $('dias').innerHTML = Array.from({ length: 35 }, () => '<span class="osso" style="aspect-ratio:1;border-radius:50%"></span>').join('');
 }
-async function carregar() {
-  esqueleto(); mostrar('eQuando', false); passo(1);
-  try { horarios = (await chamar({ acao: 'horarios' })).horarios || []; }
-  catch (e) { return fechada('Não consegui abrir <em>a agenda.</em>', 'Pode ser a conexão. Tente de novo em instantes, ou me chame por e-mail.', true); }
+async function carregar(aviso = '') {
+  const gerenciando = chave !== null;
+  $('avisoHorarios').textContent = aviso;
+  $('voltarGerenciar').hidden = !gerenciando;
+  horarios = [];
+  $('antes').disabled = $('depois').disabled = true;
+  $('horasCol').innerHTML = $('horasCol').dataset.vazio;
+  esqueleto(); mostrar('eQuando', gerenciando); passo(1);
+  if (gerenciando) $('voltarGerenciar').disabled = true;
+  try { horarios = (await chamar({ acao: 'horarios', somenteAutomatico: gerenciando })).horarios || []; }
+  catch {
+    if (gerenciando) return mostrarConversa('Não foi possível buscar horários. Tente remarcar de novo.');
+    return fechada('Não consegui abrir <em>a agenda.</em>', 'Pode ser a conexão. Tente de novo em instantes, ou me chame por e-mail.', true);
+  } finally {
+    $('voltarGerenciar').disabled = false;
+  }
+  if (gerenciando && !horarios.length) {
+    $('mes').textContent = ''; $('dias').replaceChildren(); $('horasCol').replaceChildren();
+    $('avisoHorarios').textContent = 'Nenhum horário disponível para remarcar.';
+    return;
+  }
   if (!horarios.length) return fechada('A agenda está fechada <em>por enquanto.</em>', 'Novos horários abrem em breve. Enquanto isso, me chame por e-mail que a gente encontra um momento.', false);
   tel('etapa', 'viu-horarios', 1);
   porDia = {}; for (const h of horarios) (porDia[ymd(h.inicio)] ||= []).push(h);
   $('enviar').querySelector('.rotulo').textContent = rotuloEnviar();
-  $('confirmacao').textContent = window.agendaLivre.modo() === 'auto' ? 'Convite com link do Meet por e-mail' : 'Confirmação por WhatsApp ou e-mail';
+  $('confirmacao').textContent = window.agendaLivre.modo() === 'auto' ? 'Link da chamada na hora, pelo Jitsi' : 'Confirmação por WhatsApp ou e-mail';
   const min = Math.round((new Date(horarios[0].fim) - new Date(horarios[0].inicio)) / 6e4);
   $('duracao').textContent = min === 60 ? 'Cerca de 1 hora' : min > 60 ? `Cerca de ${(min / 60).toLocaleString('pt-BR')} horas` : `${min} minutos`;
   meses = [...new Set(Object.keys(porDia).map(d => d.slice(0, 7)))].sort();
@@ -616,11 +660,13 @@ $('horasCol').onclick = e => { const b = e.target.closest('[data-i]'); if (b) es
 
 // ---- 2. dados ----
 function escolher(h) {
+  if (!h) return;
+  if (chave !== null) return remarcar(h.inicio);
   escolhido = h; tel('etapa', 'escolheu-horario', 3);
   $('rDiaSem').textContent = fmt(h.inicio, { weekday: 'short' }).replace('.', '');
   $('rDia').textContent = fmt(h.inicio, { day: 'numeric' });
   $('rQuando').textContent = fmt(h.inicio, { weekday: 'long', day: 'numeric', month: 'long' });
-  $('rHora').textContent = `das ${hora(h.inicio)} às ${hora(h.fim)} · Google Meet`;
+  $('rHora').textContent = `das ${hora(h.inicio)} às ${hora(h.fim)} · horário de Brasília`;
   $('avisoGeral').textContent = '';
   passo(2); mostrar('eDados');
   setTimeout(() => $('f').nome.focus({ preventScroll: true }), 350);
@@ -633,7 +679,7 @@ $('f').onsubmit = async ev => {
   ev.preventDefault();
   const f = ev.target, d = Object.fromEntries(new FormData(f));
   const okNome = erroCampo('nome', d.nome.trim().length < 2 ? 'Como posso te chamar?' : '');
-  const okEmail = erroCampo('email', !/^[^@\s,;<>]+@[^@\s,;<>]+\.[^@\s,;<>]{2,}$/.test(d.email.trim()) ? 'Confira o e-mail: é por ele que chega o convite.' : '');
+  const okEmail = erroCampo('email', !/^[^@\s,;<>]+@[^@\s,;<>]+\.[^@\s,;<>]{2,}$/.test(d.email.trim()) ? 'Confira o endereço de e-mail.' : '');
   if (!okNome || !okEmail) { tel('evento', 'dados-incompletos'); return f[okNome ? 'email' : 'nome'].focus(); }
   tel('etapa', 'enviou-dados', 4);
   const motivos = [...document.querySelectorAll(`#motivos .so-${perfil}[aria-pressed=true]`)].map(c => c.textContent);
@@ -641,36 +687,58 @@ $('f').onsubmit = async ev => {
   const b = $('enviar'); b.disabled = true; b.classList.add('carregando'); b.querySelector('.rotulo').textContent = 'Preparando…'; $('avisoGeral').textContent = '';
   try {
     const r = await chamar({ acao: 'reservar', inicio: escolhido.inicio, nome: d.nome.trim(), email: d.email.trim(), telefone: d.telefone.trim(), empresa: d.empresa.trim(), mensagem, site: d.site, cliente: perfil === 'cliente' });
-    confirmado({ ...escolhido, ...(r.inicio ? { inicio: r.inicio, fim: r.fim || escolhido.fim } : {}) }, d.email.trim(), { nome: d.nome.trim(), telefone: d.telefone.trim(), empresa: d.empresa.trim(), mensagem, auto: r.auto, meet: r.meet });
+    confirmado({ ...escolhido, ...r }, d.email.trim(), { nome: d.nome.trim(), telefone: d.telefone.trim(), empresa: d.empresa.trim(), mensagem });
   } catch (e) {
-    if (e.status === 409 && /indisponível|preenchido/.test(e.message)) {   // alguém pegou antes: volta para a escolha com a lista atualizada
+    if (horarioOcupado(e)) {
       tel('evento', 'horario-ja-ocupado');
-      await carregar(); passo(1); mostrar('eQuando');
-      $('horasCol').insertAdjacentHTML('afterbegin', `<p class="aviso-geral" role="alert" style="margin-bottom:1rem">${e.message}</p>`);
+      await carregar('Esse horário acabou de ser reservado. Escolha outro.');
+      if (!$('eQuando').hidden) mostrar('eQuando');
     } else { tel('evento', 'erro-ao-confirmar'); $('avisoGeral').textContent = e.message; }
   } finally { b.disabled = false; b.classList.remove('carregando'); b.querySelector('.rotulo').textContent = rotuloEnviar(); }
 };
 
 // ---- 3. pronto ----
+function linkChamada(id, meet) {
+  const a = $(id);
+  try {
+    const url = new URL(meet);
+    if (url.protocol === 'https:') {
+      a.href = url.href; a.hidden = false;
+      return url.href;
+    }
+  } catch { /* Uma conversa antiga pode estar sem link. */ }
+  a.removeAttribute('href'); a.hidden = true;
+}
+
+let arquivoIcs;
+function prepararAgenda(h, meet, gerenciar) {
+  if (arquivoIcs) URL.revokeObjectURL(arquivoIcs);
+  arquivoIcs = URL.createObjectURL(window.agendaLivre.arquivoAgenda({ ...h, meet, gerenciar }));
+  $('pAgenda').href = arquivoIcs;
+  $('pAgenda').hidden = false;
+}
+
+const quandoBrasilia = h => `${fmt(h.inicio, { weekday: 'long', day: 'numeric', month: 'long' })}, às ${hora(h.inicio)} · horário de Brasília`;
 function confirmado(h, email, d) {
   const quando = `${fmt(h.inicio, { weekday: 'long', day: 'numeric', month: 'long' })}, às ${hora(h.inicio)}`;
-  ['pZap', 'pMail', 'pMeet', 'pGoogle'].forEach(id => $(id).hidden = true);
-  if (d.auto) {   // agenda automática: já está marcado, com evento e e-mail
-    const z = x => new Date(x).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  ['pZap', 'pMail', 'pMeet', 'pAgenda', 'pGerenciar'].forEach(id => $(id).hidden = true);
+  if (h.auto) {
     $('pTitulo').innerHTML = 'Conversa <em>marcada.</em>';
-    $('pTexto').innerHTML = 'A confirmação com o link do Meet foi para o <b id="pEmail"></b>. Lá também tem o link para remarcar ou cancelar.';
-    if (d.meet) { $('pMeet').hidden = false; $('pMeet').href = d.meet; }
-    $('pGoogle').hidden = false;
-    $('pGoogle').href = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({ action: 'TEMPLATE', text: TITULO[perfil] + ' · João Groote', dates: `${z(h.inicio)}/${z(h.fim)}`, details: d.meet ? 'Google Meet: ' + d.meet : '', location: d.meet || 'Google Meet' });
-    $('pGoogle').className = d.meet ? 'btn btn-line' : 'btn btn-gold';
-    $('pQuando').textContent = quando; $('pEmail').textContent = email;
+    $('pTexto').textContent = 'Guarde este link para remarcar ou cancelar.';
+    const gerenciar = new URL('./', location.href);
+    gerenciar.searchParams.set('c', h.chave);
+    $('pGerenciar').href = gerenciar.href;
+    $('pGerenciar').hidden = false;
+    const meet = linkChamada('pMeet', h.meet);
+    if (meet) prepararAgenda(h, meet, gerenciar.href);
+    $('pQuando').textContent = quandoBrasilia(h);
     passo(3); document.querySelectorAll('#passos span').forEach(s => s.className = 'feito'); document.querySelectorAll('#passos i').forEach(i => i.classList.add('cheio'));
     $('pNovo').parentElement.hidden = true;
     tel('etapa', 'confirmou', 5); tel('goal', 'agendou', { canal: 'automatico' });
     return mostrar('ePronto');
   }
   $('pTitulo').innerHTML = 'Falta só <em>enviar.</em>';
-  $('pTexto').innerHTML = 'Escolha por onde mandar o pedido. Eu confirmo o horário e respondo com o link do Meet no <b id="pEmail"></b>.';
+  $('pTexto').textContent = 'Escolha por onde mandar o pedido. Eu confirmo o horário e respondo com o link da chamada.';
   $('pMail').hidden = false; $('pNovo').parentElement.hidden = false;
   const dados = [`Nome: ${d.nome}`, `E-mail: ${email}`, d.telefone && `WhatsApp: ${d.telefone}`, d.empresa && `Empresa: ${d.empresa}`].filter(Boolean).join('\n');
   const txt = [`Olá, João! Quero marcar uma ${TITULO[perfil].toLowerCase()}: ${quando} (horário de Brasília).`, dados, d.mensagem].filter(Boolean).join('\n\n');
@@ -678,7 +746,6 @@ function confirmado(h, email, d) {
   $('pMail').href = `mailto:${EMAIL}?subject=${encodeURIComponent(TITULO[perfil] + ' · ' + quando)}&body=${encodeURIComponent(txt)}`;
   $('pMail').className = WHATSAPP ? 'btn btn-line' : 'btn btn-gold';
   $('pQuando').textContent = quando;
-  $('pEmail').textContent = email;
   passo(3); document.querySelectorAll('#passos span').forEach(s => s.className = 'feito'); document.querySelectorAll('#passos i').forEach(i => i.classList.add('cheio'));
   tel('etapa', 'confirmou', 5);
   mostrar('ePronto');
@@ -688,8 +755,106 @@ $('pZap').onclick = () => tel('goal', 'agendou', { canal: 'whatsapp' });   // a 
 $('pMail').onclick = () => tel('goal', 'agendou', { canal: 'email' });
 const rotuloEnviar = () => window.agendaLivre.modo() === 'auto' ? 'Confirmar conversa →' : 'Continuar →';
 $('pNovo').onclick = ev => { ev.preventDefault(); carregar(); };
-$('fTentar').onclick = carregar;
-carregar();
+$('fTentar').onclick = () => carregar();
+
+// ---- gerenciar conversa ----
+let conversa, alterando = false;
+const horarioOcupado = erro => erro.codigo === 'horario_indisponivel' || (erro.status === 409 && /indisponível|preenchido/.test(erro.message));
+const conversaInvalida = erro => erro.status === 404 || erro.codigo === 'chave_invalida';
+
+function mostrarConversa(aviso = '') {
+  $('gTitulo').textContent = 'Sua conversa';
+  $('gQuando').textContent = quandoBrasilia(conversa);
+  $('gAviso').textContent = aviso;
+  linkChamada('gMeet', conversa.meet);
+  $('gAcoes').hidden = false;
+  $('gConfirmacao').hidden = true;
+  $('gTentar').hidden = $('gNova').hidden = true;
+  $('confirmacao').textContent = 'Link da chamada disponível nesta página';
+  $('duracao').textContent = `${Math.round((Date.parse(conversa.fim) - Date.parse(conversa.inicio)) / 6e4)} minutos`;
+  mostrar('eGerenciar');
+}
+
+function encerrarConversa(titulo = 'Esta conversa não existe mais') {
+  conversa = null;
+  $('gTitulo').textContent = titulo;
+  $('gQuando').textContent = $('gAviso').textContent = '';
+  $('gAcoes').hidden = $('gConfirmacao').hidden = $('gTentar').hidden = true;
+  $('gNova').hidden = false;
+  mostrar('eGerenciar');
+}
+
+async function verConversa() {
+  if (!chave) return encerrarConversa();
+  $('gTentar').hidden = true;
+  $('gAviso').textContent = 'Buscando sua conversa…';
+  mostrar('eGerenciar', false);
+  try {
+    conversa = await chamar({ acao: 'ver', chave });
+    if (!(Date.parse(conversa.inicio) > Date.now())) return encerrarConversa();
+    mostrarConversa();
+  } catch (erro) {
+    if (conversaInvalida(erro)) return encerrarConversa();
+    $('gAviso').textContent = 'Não foi possível consultar a conversa. Tente de novo.';
+    $('gTentar').hidden = false;
+    $('gTentar').focus();
+  }
+}
+
+async function remarcar(inicio) {
+  if (alterando) return;
+  alterando = true;
+  $('voltarGerenciar').disabled = true;
+  $('avisoHorarios').textContent = 'Remarcando…';
+  const horas = [...$('horasCol').querySelectorAll('button')];
+  for (const botao of horas) botao.disabled = true;
+  try {
+    const nova = await chamar({ acao: 'remarcar', chave, inicio });
+    conversa = { ...conversa, ...nova };
+    mostrarConversa('Conversa remarcada.');
+  } catch (erro) {
+    if (conversaInvalida(erro)) encerrarConversa();
+    else if (horarioOcupado(erro)) await carregar('Esse horário acabou de ser reservado. Escolha outro.');
+    else $('avisoHorarios').textContent = 'Não foi possível remarcar. Tente de novo.';
+  } finally {
+    alterando = false;
+    $('voltarGerenciar').disabled = false;
+    for (const botao of horas) botao.disabled = false;
+  }
+}
+
+$('gRemarcar').onclick = () => carregar();
+$('voltarGerenciar').onclick = () => mostrarConversa();
+$('gTentar').onclick = verConversa;
+$('gCancelar').onclick = () => {
+  $('gAcoes').hidden = true;
+  $('gConfirmacao').hidden = false;
+  $('gAviso').textContent = '';
+  $('gManter').focus();
+};
+$('gManter').onclick = () => { mostrarConversa(); $('gCancelar').focus(); };
+$('gConfirmar').onclick = async () => {
+  const controles = [$('gManter'), $('gConfirmar')];
+  for (const botao of controles) botao.disabled = true;
+  $('gAviso').textContent = 'Cancelando…';
+  try {
+    await chamar({ acao: 'cancelar', chave });
+    encerrarConversa('Conversa cancelada');
+  } catch (erro) {
+    if (conversaInvalida(erro)) encerrarConversa();
+    else $('gAviso').textContent = 'Não foi possível cancelar. Tente de novo.';
+  } finally {
+    for (const botao of controles) botao.disabled = false;
+    if (!$('gConfirmacao').hidden) $('gConfirmar').focus();
+  }
+};
+
+if (chave === null) carregar();
+else {
+  $('passos').hidden = true;
+  document.querySelector('.reserva').setAttribute('aria-label', 'Gerenciar a conversa');
+  verConversa();
+}
 </script>
 </body>
 </html>

@@ -1,5 +1,4 @@
-// Agenda do cartão. Primeiro tenta a agenda automática do portfólio (Supabase + Google Agenda):
-// horário livre de verdade, evento criado, Meet e e-mail saindo sozinhos.
+// A agenda automática consulta as faixas do banco e reserva a conversa com link de chamada.
 // Se ela estiver fechada ou fora do ar, cai no modo manual: todos os dias úteis livres e o pedido
 // vai pela mensagem de WhatsApp ou e-mail que a pessoa envia.
 (() => {
@@ -32,17 +31,48 @@
       try {
         const r = await api('horarios');
         if (!r.fechado && r.horarios?.length) { modo = 'auto'; return { horarios: r.horarios.map(i => ({ inicio: i, fim: new Date(Date.parse(i) + MEIA_HORA).toISOString() })) }; }
-      } catch (e) { /* sem agenda automática: segue no manual */ }
+      } catch (e) {
+        if (d.somenteAutomatico) throw e;
+      }
+      if (d.somenteAutomatico) return { horarios: [] };
       modo = 'manual';
       return { horarios: livres };
     }
+    if (d.acao === 'ver' || d.acao === 'cancelar') return api(d.acao, { chave: d.chave });
+    if (d.acao === 'remarcar') return api(d.acao, { chave: d.chave, inicio: d.inicio });
     if (modo === 'auto') {
       const mensagem = [d.telefone && `WhatsApp: ${d.telefone}`, d.cliente && 'Já é cliente.', d.mensagem].filter(Boolean).join('\n\n');
       const r = await api('agendar', { inicio: d.inicio, nome: d.nome, email: d.email, empresa: d.empresa, mensagem, turnstile: '', site: d.site });
+      if (!r.chave || !r.meet) throw new Error('Não consegui confirmar agora. Tente de novo.');
       return { ...r, auto: true };
     }
     return { ...livres.find(h => h.inicio === d.inicio) };
   }
 
-  window.agendaLivre = { chamar, EMAIL, WHATSAPP, modo: () => modo };
+  function arquivoAgenda({ inicio, fim, meet, gerenciar }) {
+    const data = iso => new Date(iso).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+    const escapar = texto => texto.replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/[;,]/g, '\\$&');
+    const linhas = [
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//João Groote//Agenda//PT-BR', 'BEGIN:VEVENT',
+      'UID:' + escapar(new URL(meet).pathname.slice(1)) + '@zgroote.github.io',
+      'DTSTAMP:' + data(Date.now()), 'DTSTART:' + data(inicio), 'DTEND:' + data(fim),
+      'SUMMARY:Conversa com João Groote', 'LOCATION:' + escapar(meet),
+      'DESCRIPTION:' + escapar('Entrar na chamada: ' + meet + '\nRemarcar ou cancelar: ' + gerenciar),
+      'END:VEVENT', 'END:VCALENDAR',
+    ];
+    const codificador = new TextEncoder();
+    const conteudo = linhas.map(linha => {
+      let resultado = '', tamanho = 0;
+      for (const caractere of linha) {
+        const bytes = codificador.encode(caractere).length;
+        if (tamanho + bytes > 75) { resultado += '\r\n '; tamanho = 1; }
+        resultado += caractere;
+        tamanho += bytes;
+      }
+      return resultado;
+    }).join('\r\n') + '\r\n';
+    return new Blob([conteudo], { type: 'text/calendar;charset=utf-8' });
+  }
+
+  window.agendaLivre = { chamar, arquivoAgenda, EMAIL, WHATSAPP, modo: () => modo };
 })();
