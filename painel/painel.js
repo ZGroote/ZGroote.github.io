@@ -1,5 +1,6 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm';
 import { prepararAvisos } from './avisos.js';
+import { prepararArquivos } from './arquivos.js';
 const SUPABASE_URL = 'https://yxfkradfwsiyswulbltt.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_7SJ4MC0czCZX_V7bsOdaLg_RIJquDZ0';
 const abas = ['funil', 'clientes', 'links', 'telemetria', 'agenda'];
@@ -15,6 +16,9 @@ const texto = (id, valor = '') => { $(id).textContent = valor; };
 const dias = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
 const campos = 'id,inicio,fim,nome,email,empresa,mensagem,meet_url,status,criado_em';
 const dataBrasilia = (iso, opcoes) => new Date(iso).toLocaleString('pt-BR', { ...opcoes, timeZone: 'America/Sao_Paulo' });
+const arquivosClientes = prepararArquivos({
+  bucket: cliente.storage.from('clientes'), origem: SUPABASE_URL, extrair, elemento, botao, dataBrasilia,
+});
 const tamanhoPagina = 20;
 const dialogo = $('cancelamento');
 let sessao, fator, autorizado = false, ocupado = false;
@@ -709,7 +713,7 @@ async function carregarFicha(id) {
   const dados = elemento('section', '', 'painel-caixa');
   const acoes = elemento('div', '', 'painel-acoes');
   acoes.append(botao('Editar dados', () => editarCliente(item)), botao('Excluir cliente', () => {
-    texto('excluir-cliente-aviso', `Excluir ${item.nome}? Os projetos e registros desta ficha também serão excluídos.`);
+    texto('excluir-cliente-aviso', `Excluir ${item.nome}? Os projetos, arquivos e registros desta ficha também serão excluídos.`);
     texto('excluir-cliente-erro');
     dialogoExclusao.showModal();
   }));
@@ -719,7 +723,7 @@ async function carregarFicha(id) {
   }
   detalhes.append(elemento('dt', 'Status'), elemento('dd', estadosCliente[item.status]));
   dados.append(elemento('h3', 'Dados'), detalhes, acoes);
-  ficha.append(topo, dados, renderizarProjetos(item), renderizarHistorico(item));
+  ficha.append(topo, dados, renderizarProjetos(item), arquivosClientes.renderizar(item.id), renderizarHistorico(item));
   return { conteudo: ficha };
 }
 
@@ -821,7 +825,12 @@ $('excluir-cliente-form').addEventListener('submit', e => {
   e.preventDefault();
   const id = fichaId;
   void executar('excluir-cliente-erro', [...e.currentTarget.elements], async () => {
-    extrair(await cliente.from('clientes').delete().eq('id', id).select('id').single());
+    if (!await arquivosClientes.excluirComArquivos(id, async () => {
+      extrair(await cliente.from('clientes').delete().eq('id', id).select('id').single());
+    })) {
+      texto('excluir-cliente-erro', 'Não foi possível limpar os arquivos. Confira se há um envio em andamento e tente novamente.');
+      return;
+    }
     dialogoExclusao.close();
     if (autorizado) await abrirClientes(null, true);
   }, 'Não foi possível excluir o cliente.');
