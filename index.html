@@ -36,11 +36,6 @@
   .marca { display: flex; align-items: center; gap: 14px; font: 400 1.35rem var(--serif); }
   .marca svg { width: 30px; height: 30px; }
   .marca b, h1 b { color: var(--acc); font-weight: 400; }
-  nav { display: flex; gap: clamp(20px, 4vw, 48px); font-size: .9rem; color: var(--mute); }
-  nav a { position: relative; padding: 30px 0; transition: color 240ms var(--ease); }
-  nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--acc); transform: scaleX(0); transition: transform 320ms var(--ease); }
-  nav a:hover, nav a[aria-current] { color: var(--ink); }
-  nav a:hover::after, nav a[aria-current]::after { transform: none; }
 
   /* hero */
   .hero { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 32px; padding-block: clamp(40px, 7vh, 88px); }
@@ -79,7 +74,6 @@
   .faixa p { font-size: .85rem; color: var(--fraco); }
 
   @media (max-width: 900px) {
-    nav a:not([aria-current]):first-child { display: none; }
     .hero { grid-template-columns: 1fr; padding-top: 24px; }
     .desenho { order: -1; min-height: 240px; margin: 0 -24px; }
     .desenho svg { width: 460px; }
@@ -88,7 +82,6 @@
     .faixa li + li { border-left: 0; border-top: 1px solid var(--linha); }
   }
   @media (max-width: 520px) {
-    nav { display: none; }
     .rotulo { letter-spacing: .2em; font-size: .7rem; }
     h1 { margin-top: 20px; }
     .btn { flex: 1 1 auto; justify-content: center; }
@@ -119,11 +112,6 @@
       <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M39 15V9H9v30h30V25" fill="none" stroke="currentColor" stroke-width="5"/><path d="M41.5 25H25" fill="none" stroke="var(--acc)" stroke-width="5"/></svg>
       <span>João Groote<b>.</b></span>
     </a>
-    <nav aria-label="Principal">
-      <a href="./" aria-current="page">Sobre</a>
-      <a href="https://zgroote.github.io/portfolio-previa/#sistemas">Projetos</a>
-      <a href="conversa/">Contato</a>
-    </nav>
   </div></header>
 
   <main class="wrap hero">

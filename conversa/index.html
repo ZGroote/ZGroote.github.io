@@ -9,19 +9,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Primeira conversa | João Groote</title>
 <meta name="description" content="Marque uma conversa com João Groote sobre o sistema do seu negócio. Online, pelo Google Meet.">
-<meta name="theme-color" content="#0b0d14">
+<meta name="theme-color" content="#060a09">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <script>try{const t=localStorage.getItem('jg-tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 /* mesma paleta, fontes e texturas do site (index.html) */
 :root{
-  --bg:#0b0d14;--bg2:#11141c;--wine:#0b0d14;--gold:#5be7c4;--gold2:#8ef0d6;--ink:#eef0f5;--mute:#a3a9b8;--line:rgba(238,240,245,.12);
-  --serif:"Instrument Serif",Georgia,serif;--sans:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;
+  --bg:#060a09;--bg2:#0a100e;--wine:#060a09;--gold:#6ee7b7;--gold2:#a7f3d0;--ink:#eef2f0;--mute:#a4ada9;--line:rgba(238,242,240,.1);
+  --serif:"Newsreader",Georgia,serif;--sans:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;
   --glow:transparent;--glow2:transparent;--photo:none;
-  --painel:#11141c;--campo:rgba(238,240,245,.2);--bad:#ff8f80;--ok:#5be7c4;
-  --sombra:0 30px 80px rgba(0,0,0,.45);color-scheme:dark}
+  --painel:linear-gradient(180deg,rgba(15,28,23,.88),rgba(8,15,12,.88));--campo:rgba(238,242,240,.2);--bad:#ff8f80;--ok:#6ee7b7;
+  --sombra:0 30px 80px rgba(0,0,0,.5);color-scheme:dark}
 [data-theme=light]{
   --bg:#f3f1ec;--bg2:#e9e6df;--ink:#0b0d14;--mute:#5d6270;--gold:#0f8f72;--gold2:#0c7a61;--wine:#0b0d14;--line:rgba(11,13,20,.14);
   --painel:#fbfaf7;--campo:rgba(11,13,20,.24);--bad:#b3261e;--sombra:0 24px 60px rgba(11,13,20,.1);color-scheme:light}
@@ -313,6 +313,44 @@ h1{text-transform:none;line-height:1;font-size:clamp(2.8rem,5vw,4.6rem)}
 .btn-gold,[data-theme=light] .btn-gold{background:var(--ink);color:var(--bg)}
 .btn-gold:hover,[data-theme=light] .btn-gold:hover{box-shadow:none;background:var(--gold);color:#06231c}
 body{font-weight:400}
+/* visual do cartão: verde-noite, arcos de luz, painel com borda acesa */
+body::before,body::after{content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;border:2px solid rgba(190,250,224,.9);
+  box-shadow:0 0 24px 4px rgba(110,231,183,.45),0 0 90px 10px rgba(110,231,183,.22),inset 0 0 60px rgba(110,231,183,.25)}
+body::before{width:560px;height:560px;left:-400px;top:-430px}
+body::after{width:1100px;height:1100px;right:-820px;bottom:-860px}
+[data-theme=light] body::before,[data-theme=light] body::after{border-color:rgba(15,143,114,.45);box-shadow:none}
+.eyebrow{font:500 .95rem var(--sans)}
+.perfil{font:400 1rem var(--sans);gap:.2rem 1.8rem;margin-top:.9rem}
+.perfil button{padding:.25rem 0;border-bottom-width:2px}
+.perfil button[aria-pressed=true]{color:var(--gold)}
+h1{font-size:clamp(3rem,5.4vw,4.8rem);line-height:.95;letter-spacing:-.015em}
+.chamada{color:var(--ink);font-weight:500}
+.detalhes{display:flex;flex-direction:column;gap:.9rem;border:0;padding:1.2rem 0;font-size:.98rem;position:relative}
+.detalhes::before,.nota-fuso::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,var(--line),rgba(110,231,183,.7),var(--line))}
+.detalhes li{gap:.9rem}
+.detalhes svg{width:20px;height:20px}
+.nota-fuso{position:relative;display:flex;align-items:center;gap:.7rem;padding-top:1.1rem;font-size:.85rem;color:var(--mute)}
+.nota-fuso::before{background:var(--line)}
+.nota-fuso svg{width:17px;height:17px}
+.painel{border-color:rgba(110,231,183,.3);box-shadow:var(--sombra),0 0 60px rgba(110,231,183,.06),inset 0 1px 0 rgba(167,243,208,.12)}
+.passos{font-size:.85rem}
+.passos b{width:32px;height:32px;font-size:.8rem}
+.passos .agora b{box-shadow:0 0 14px rgba(110,231,183,.35)}
+.passos .feito b{color:#04261a}
+.semana span{font-size:.72rem;letter-spacing:.08em}
+.dia{font-size:1rem}
+.dia.tem{font-weight:500;background:radial-gradient(circle at 50% 35%,#134634,#0b2a20);border-color:rgba(110,231,183,.22);box-shadow:0 0 14px rgba(110,231,183,.12)}
+.dia.tem::after{display:none}
+.dia.tem:hover{border-color:var(--gold);box-shadow:0 0 18px rgba(110,231,183,.3)}
+.dia[aria-pressed=true]{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#04261a;box-shadow:0 0 22px rgba(110,231,183,.45)}
+[data-theme=light] .dia.tem{background:rgba(15,143,114,.12);box-shadow:none}
+.legenda{font-size:.85rem}
+.hora{border-color:rgba(110,231,183,.22);background:rgba(19,70,52,.35)}
+.hora:hover{box-shadow:0 0 16px rgba(110,231,183,.25)}
+.espera svg{width:40px;height:40px;opacity:1;filter:drop-shadow(0 0 10px rgba(110,231,183,.5))}
+.espera{font-size:.95rem}
+.btn-gold,[data-theme=light] .btn-gold{background:linear-gradient(180deg,#a7f3d0,#6ee7b7);color:#04261a}
+.btn-gold:hover,[data-theme=light] .btn-gold:hover{background:#a7f3d0;color:#04261a;box-shadow:0 0 24px rgba(110,231,183,.35)}
 @media (min-width:861px){
   .wrap{width:min(1200px,100% - 64px)}
   .retrato{justify-content:center;box-shadow:none;border-radius:0;padding-top:0}
@@ -342,7 +380,7 @@ body{font-weight:400}
       </div>
       <h1 class="so-novo"><span class="l"><span>Vamos conversar</span></span><span class="l"><span>sobre o seu</span></span><span class="l"><span><em>sistema.</em></span></span></h1>
       <h1 class="so-cliente"><span class="l"><span>Sistema bom</span></span><span class="l"><span>está sempre</span></span><span class="l"><span><em>em obra.</em></span></span></h1>
-      <p class="lead surge so-novo" style="animation-delay:.45s">Uma conversa para entender como o seu negócio funciona hoje, onde ele emperra e que sistema resolveria isso.</p>
+      <p class="lead surge so-novo" style="animation-delay:.45s">Uma conversa rápida para entender o seu negócio, seus desafios e onde um sistema sob medida pode gerar mais eficiência, controle e crescimento.</p>
       <p class="chamada surge so-novo" style="animation-delay:.5s">Escolha o melhor horário para conversarmos.</p>
       <p class="lead surge so-cliente" style="animation-delay:.45s">Para quem já tem um sistema comigo: ajustes, novas funções, dúvidas ou o que vem depois.</p>
       <p class="chamada surge so-cliente" style="animation-delay:.5s">Reserve um horário na nossa agenda.</p>
@@ -351,6 +389,7 @@ body{font-weight:400}
         <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>Online, pelo Google Meet</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Confirmação por WhatsApp ou e-mail</li>
       </ul>
+      <p class="nota-fuso surge" style="animation-delay:.7s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg>Horário de Brasília</p>
       <ol class="roteiro surge so-novo" style="animation-delay:.75s">
         <li><i>01</i><div><h3>Escuta</h3><p>Você me conta como o trabalho acontece hoje e onde ele emperra.</p></div></li>
         <li><i>02</i><div><h3>Rascunho</h3><p>Desenhamos juntos o que um sistema precisaria fazer por você.</p></div></li>
