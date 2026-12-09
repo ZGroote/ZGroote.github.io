@@ -1,0 +1,211 @@
+// Conteúdo das páginas de detalhe de cada serviço (servicos/detalhe/?s=<slug>).
+// TODO(João): conferir os textos; anos de experiência, cidade, prazos e dias de suporte ficaram de fora até você confirmar.
+window.SERVICOS = {
+  sites: {
+    nome: 'Criação de Sites', mock: 'site',
+    titulo: ['Criação de sites', 'profissionais', 'que trabalham pelo seu negócio'],
+    lead: 'Sites rápidos, que funcionam bem no celular e estão prontos para o Google, planejados a partir do seu objetivo, e não de um template genérico. Do briefing à publicação, falando direto com quem programa.',
+    numeros: [['Investimento', 'a partir de R$ 1.200'], ['Atendimento', 'Online, todo o Brasil'], ['Entrega', 'SEO técnico incluso']],
+    selos: [['busca', '1ª página', 'pronto para o Google'], ['velocidade', '98/100', 'Performance']],
+    resumo: {
+      titulo: 'O que você recebe ao criar um site comigo',
+      texto: 'Um <b>site profissional sob medida</b>, que se adapta a celular, tablet e computador, com <b>SEO técnico</b> aplicado desde o código, carregamento rápido, certificado de segurança (HTTPS) e integração com WhatsApp, Google Analytics e Search Console. Projetos a partir de <b>R$ 1.200</b>, com atendimento online para qualquer cidade do Brasil.',
+      lista: ['Design exclusivo para a sua marca', 'Domínio e acessos no seu nome', 'Painel para editar os textos, quando precisar', 'Suporte depois da publicação'],
+    },
+    porque: {
+      titulo: 'Um site bem feito é o vendedor que nunca tira folga',
+      texto: 'Instagram é vitrine; o site é o endereço oficial do seu negócio. É ele que aparece quando alguém pesquisa o seu serviço no Google, que passa credibilidade e que você controla de verdade.',
+      itens: [
+        ['busca', 'Encontrado no Google', 'Estrutura semântica, dados estruturados e conteúdo pensado nas buscas que o seu cliente faz.'],
+        ['velocidade', 'Rápido de verdade', 'Imagens otimizadas, código enxuto e cache bem configurado para nota alta no Core Web Vitals.'],
+        ['celular', 'Perfeito no celular', 'A maior parte dos acessos vem do celular, então o layout nasce pensado para a tela pequena.'],
+        ['escudo', 'Seguro e estável', 'HTTPS, atualizações em dia e boas práticas contra invasões.'],
+      ],
+    },
+    tipos: {
+      titulo: 'Qual site o seu negócio precisa?',
+      texto: 'Cada objetivo pede uma estrutura diferente. Estes são os formatos mais comuns, e todos podem ser combinados.',
+      itens: [
+        ['predio', 'Site institucional', 'Apresenta a empresa, serviços, equipe e contato em várias páginas. É a base da presença digital e o formato que mais aparece no Google.', 'empresas, indústrias, prestadores de serviço, clínicas e escritórios.'],
+        ['pagina', 'One-page', 'Todo o conteúdo em uma única página, com navegação por seções. Rápido de produzir e direto ao ponto.', 'profissionais autônomos, negócios locais e quem está começando.'],
+        ['documento', 'Blog e conteúdo', 'Site com área de artigos para atrair visitas pelo Google e mostrar autoridade no seu assunto, mês após mês.', 'consultores, advogados, nutricionistas e especialistas em geral.'],
+        ['portal', 'Portal', 'Grande volume de conteúdo, com categorias, busca e integrações com outras plataformas.', 'veículos de notícias, comunidades e projetos de mídia.'],
+        ['musica', 'Site de artista', 'Agenda de shows, contratação, galeria, vídeos e links para as plataformas, com visual à altura da marca.', 'bandas, cantores, DJs e produtores.'],
+        ['grade', 'Catálogo online', 'Produtos com fotos, especificações e pedido pelo WhatsApp, sem a complexidade de uma loja virtual.', 'indústrias, distribuidoras e lojas físicas.'],
+      ],
+    },
+  },
+
+  'landing-pages': {
+    nome: 'Criação de Landing Pages', mock: 'landing',
+    titulo: ['Landing pages', 'que convertem', 'visita em cliente'],
+    lead: 'Uma página com um único objetivo: fazer a pessoa agir. Texto, design e velocidade trabalhando juntos para transformar o clique do anúncio em contato, cadastro ou venda.',
+    numeros: [['Investimento', 'a partir de R$ 1.200'], ['Foco', 'Conversão'], ['Entrega', 'Medição configurada']],
+    selos: [['chat', 'Novo contato', 'pelo WhatsApp'], ['alvo', '1 objetivo', 'sem distrações']],
+    resumo: {
+      titulo: 'O que você recebe na sua landing page',
+      texto: 'Uma <b>página de vendas sob medida</b>, com estrutura de persuasão (problema, solução, prova e chamada), <b>carregamento rápido</b> para não perder o clique pago, formulário ou botão de WhatsApp e acompanhamento das conversões com Google Analytics e Meta Pixel. Projetos a partir de <b>R$ 1.200</b>.',
+      lista: ['Texto e estrutura pensados para converter', 'Versão para celular em primeiro lugar', 'Integração com WhatsApp, formulário ou CRM', 'Medição de conversões configurada'],
+    },
+    porque: {
+      titulo: 'Anúncio bom em página ruim é dinheiro jogado fora',
+      texto: 'Mandar o tráfego pago para a página inicial ou para o Instagram espalha a atenção. A landing page tira as distrações e leva a pessoa a um único passo, por isso converte mais com o mesmo investimento em anúncio.',
+      itens: [
+        ['alvo', 'Uma ação só', 'Sem menus e sem saídas: cada bloco da página empurra para o mesmo botão.'],
+        ['velocidade', 'Carrega em segundos', 'Cada segundo de espera derruba a conversão, principalmente no celular.'],
+        ['refresh', 'Pronta para testar', 'Variações de título e chamada para descobrir o que funciona melhor.'],
+        ['grafico', 'Medida de ponta a ponta', 'Você sabe de onde veio cada contato e quanto ele custou.'],
+      ],
+    },
+    tipos: {
+      titulo: 'Qual landing page a sua campanha precisa?',
+      texto: 'O formato muda com o que você quer que a pessoa faça. Estes são os mais usados.',
+      itens: [
+        ['usuarios', 'Captura de contatos', 'Troca um material, uma aula ou um cupom pelo contato da pessoa, para você continuar a conversa depois.', 'infoprodutores, escolas e consultorias.'],
+        ['sacola', 'Página de vendas', 'Produto ou serviço com oferta clara, provas e compra ou contato direto.', 'lançamentos, cursos e produtos digitais.'],
+        ['calendario', 'Evento ou lançamento', 'Inscrição, programação e contagem regressiva num lugar só.', 'workshops, palestras e eventos.'],
+        ['chat', 'Agendamento', 'A campanha termina com a pessoa marcando um horário com você.', 'clínicas, estúdios e prestadores de serviço.'],
+        ['raio', 'Pré-lançamento', 'Lista de espera para validar uma ideia antes de construir o produto.', 'startups e novos produtos.'],
+        ['grade', 'Links para a bio', 'Seus links organizados com a sua marca, no lugar de ferramentas genéricas.', 'criadores e marcas pessoais.'],
+      ],
+    },
+  },
+
+  sistemas: {
+    nome: 'Criação de Sistemas', mock: 'sistema',
+    titulo: ['Sistemas', 'sob medida', 'para o jeito que você trabalha'],
+    lead: 'Chega de planilha, papel e retrabalho. Sistemas web feitos em volta do seu processo, com a sua equipe usando no computador e no celular.',
+    numeros: [['Investimento', 'a partir de R$ 3.500'], ['Acesso', 'Computador e celular'], ['Dados', 'Seus, com backup']],
+    selos: [['camadas', 'Tudo num lugar só', 'clientes, pedidos e financeiro'], ['celular', 'No celular', 'de qualquer lugar']],
+    resumo: {
+      titulo: 'O que você recebe ao criar um sistema comigo',
+      texto: 'Um <b>sistema web sob medida</b>, desenhado a partir do seu processo real, com <b>login por usuário e níveis de acesso</b>, banco de dados na nuvem com backup, funcionamento no computador e no celular e integrações com as ferramentas que você já usa. Projetos a partir de <b>R$ 3.500</b>.',
+      lista: ['Levantamento do processo antes de programar', 'Telas pensadas para quem vai usar', 'Relatórios e painéis com os números do negócio', 'Treinamento da equipe na entrega'],
+    },
+    porque: {
+      titulo: 'Planilha não escala; processo bem desenhado, sim',
+      texto: 'Quando a informação fica espalhada em planilhas, papéis e mensagens, o dono vira o sistema. Um sistema sob medida organiza o trabalho, mostra o que está acontecendo e libera tempo para crescer.',
+      itens: [
+        ['camadas', 'Tudo num lugar só', 'Clientes, pedidos, produção e financeiro conversando entre si, sem copiar e colar.'],
+        ['raio', 'Menos retrabalho', 'Tarefas repetidas viram automação: avisos, documentos e cálculos saem sozinhos.'],
+        ['celular', 'De qualquer lugar', 'A equipe registra no celular e você acompanha sem precisar estar no escritório.'],
+        ['escala', 'Cresce com você', 'Começa pelo essencial e ganha módulos novos conforme o negócio pede.'],
+      ],
+    },
+    tipos: {
+      titulo: 'Que sistema o seu negócio precisa?',
+      texto: 'Os mais pedidos estão aqui, mas o ponto de partida é sempre o seu processo.',
+      itens: [
+        ['usuarios', 'CRM', 'Clientes, propostas, contratos e funil de vendas organizados, com histórico de cada conversa.', 'agências, consultorias e vendas B2B.'],
+        ['grafico', 'ERP e gestão', 'Estoque, pedidos, compras e financeiro num sistema só, com relatórios.', 'indústrias, distribuidoras e comércio.'],
+        ['celular', 'Operação em campo', 'Chamados, checklists e registros feitos pelo celular, com o gestor acompanhando em tempo real.', 'manutenção, obras e serviços técnicos.'],
+        ['predio', 'Intranet', 'Documentos, comunicados e processos internos acessíveis para toda a equipe.', 'empresas com equipes grandes ou distribuídas.'],
+        ['pagina', 'Gerenciador de conteúdo', 'Painel para atualizar site, catálogo ou cardápio sem depender de ninguém.', 'quem muda conteúdo com frequência.'],
+        ['calendario', 'Agendamento', 'Agenda online, confirmações, lembretes e histórico de atendimentos.', 'clínicas, estúdios e salões.'],
+      ],
+    },
+  },
+
+  saas: {
+    nome: 'Criação de SaaS', mock: 'saas',
+    titulo: ['Criação de', 'SaaS', 'pronto para crescer'],
+    lead: 'Transforme a sua ideia em uma plataforma por assinatura: cadastro, planos, pagamento recorrente e painel, com uma base pensada para aguentar o crescimento.',
+    numeros: [['Investimento', 'a partir de R$ 5.000'], ['Modelo', 'Assinatura recorrente'], ['Base', 'Segura e escalável']],
+    selos: [['cartao', 'Nova assinatura', 'plano Pro · mensal'], ['usuarios', 'Multiusuário', 'cada cliente no seu espaço']],
+    resumo: {
+      titulo: 'O que você recebe ao criar um SaaS comigo',
+      texto: 'Uma <b>plataforma multiusuário</b> com cadastro e login, <b>planos e cobrança recorrente</b> integrados a um meio de pagamento, painel do cliente e painel administrativo, permissões por conta e integrações por API com os serviços que o produto precisa. Projetos a partir de <b>R$ 5.000</b>.',
+      lista: ['MVP primeiro, para validar rápido', 'Cobrança recorrente automática', 'Painel administrativo com métricas', 'Código e infraestrutura no seu nome'],
+    },
+    porque: {
+      titulo: 'Receita recorrente começa com uma base bem feita',
+      texto: 'Um SaaS mal estruturado trava justamente quando começa a dar certo. Começar com um MVP enxuto, mas com fundação sólida, permite validar a ideia rápido e crescer sem reescrever tudo.',
+      itens: [
+        ['usuarios', 'Multiusuário de verdade', 'Cada cliente vê só os próprios dados, com equipes e permissões dentro da conta.'],
+        ['cartao', 'Cobrança no automático', 'Planos, teste grátis, renovação e cancelamento sem trabalho manual.'],
+        ['plug', 'Integrações por API', 'Conecta com pagamento, e-mail, WhatsApp e outros serviços que o produto precisa.'],
+        ['nuvem', 'Escala sob demanda', 'Infraestrutura na nuvem que acompanha o número de clientes.'],
+      ],
+    },
+    tipos: {
+      titulo: 'Que tipo de SaaS você quer lançar?',
+      texto: 'Alguns modelos comuns. Se a sua ideia é outra, a conversa começa por ela.',
+      itens: [
+        ['predio', 'Gestão para um nicho', 'Sistema feito para um mercado específico, como clínicas, academias ou escolas.', 'quem conhece bem um setor e suas dores.'],
+        ['sacola', 'Marketplace', 'Conecta quem vende com quem compra, com comissão sobre cada negócio.', 'serviços locais e nichos de produto.'],
+        ['play', 'Cursos e área de membros', 'Conteúdo por assinatura, com aulas, progresso e comunidade.', 'educadores e criadores de conteúdo.'],
+        ['calendario', 'Agendamento e reservas', 'Agenda online vendida por assinatura para vários negócios ao mesmo tempo.', 'quem atende muitos profissionais de um setor.'],
+        ['raio', 'Automação', 'Ferramenta que faz sozinha um trabalho repetitivo para os seus clientes.', 'quem resolveu um processo e quer vender a solução.'],
+        ['grafico', 'Painel de dados', 'Junta números de várias fontes em relatórios fáceis de entender.', 'consultorias e negócios orientados a dados.'],
+      ],
+    },
+  },
+
+  apps: {
+    nome: 'Criação de Aplicativos Mobile', mock: 'app',
+    titulo: ['Aplicativos', 'Android e iOS', 'com um só código'],
+    lead: 'Apps rápidos e bonitos, ligados ao seu sistema e publicados na Google Play e na App Store. Um código só para as duas lojas reduz custo e prazo.',
+    numeros: [['Investimento', 'Sob consulta'], ['Plataformas', 'Android e iOS'], ['Recursos', 'Notificações push']],
+    selos: [['sino', 'Notificação', 'seu pedido saiu para entrega'], ['codigo', 'Um código', 'Android e iOS']],
+    resumo: {
+      titulo: 'O que você recebe ao criar um app comigo',
+      texto: 'Um <b>aplicativo multiplataforma</b> para Android e iOS feito com um único código, com <b>notificações push</b>, login, integração com o seu sistema ou API, funcionamento offline quando necessário e <b>publicação nas lojas</b> acompanhada de perto. O valor é <b>sob consulta</b>, porque depende das telas e integrações.',
+      lista: ['Design pensado para o toque', 'Publicação na Google Play e na App Store', 'Notificações push e uso offline', 'Contas das lojas no seu nome'],
+    },
+    porque: {
+      titulo: 'O app fica no bolso do seu cliente',
+      texto: 'Um ícone na tela do celular é lembrança constante da sua marca. As notificações trazem o cliente de volta, e o app abre na hora, sem digitar endereço nenhum.',
+      itens: [
+        ['sino', 'Notificações push', 'Avisos de pedido, promoções e lembretes direto na tela do cliente.'],
+        ['codigo', 'Um código, duas lojas', 'Android e iOS saem do mesmo projeto, com menos custo e manutenção.'],
+        ['camera', 'Recursos do aparelho', 'Câmera, localização, biometria e leitura de QR code quando o app precisar.'],
+        ['plug', 'Ligado ao seu sistema', 'Os dados do app e do seu sistema web são os mesmos, em tempo real.'],
+      ],
+    },
+    tipos: {
+      titulo: 'Que app o seu negócio precisa?',
+      texto: 'Os formatos mais comuns. Muitos projetos juntam mais de um.',
+      itens: [
+        ['usuarios', 'App para clientes', 'Área do cliente com pedidos, agendamentos, histórico e pagamentos.', 'serviços recorrentes, clínicas e academias.'],
+        ['celular', 'App para a equipe', 'Operação em campo com checklists, fotos, assinaturas e registros.', 'manutenção, logística e serviços técnicos.'],
+        ['sacola', 'Delivery e pedidos', 'Cardápio ou catálogo, carrinho, pagamento e acompanhamento do pedido.', 'restaurantes, mercados e lojas.'],
+        ['estrela', 'Fidelidade', 'Pontos, cupons e benefícios para o cliente voltar mais vezes.', 'varejo, cafeterias e redes locais.'],
+        ['calendario', 'Eventos', 'Programação, ingressos, mapa e avisos em tempo real.', 'eventos, feiras e congressos.'],
+        ['play', 'Conteúdo e comunidade', 'Vídeos, aulas, fórum e conteúdo exclusivo para assinantes.', 'criadores, escolas e comunidades.'],
+      ],
+    },
+  },
+};
+
+window.ICONES = {
+  busca: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+  velocidade: '<path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/>',
+  celular: '<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/>',
+  escudo: '<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  predio: '<path d="M4 21V8l8-5 8 5v13M3 21h18M10 21v-5h4v5"/>',
+  pagina: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M12 15v4M10 17l2 2 2-2"/>',
+  documento: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+  portal: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 13h4M7 16h4M14 13h3v3h-3z"/>',
+  musica: '<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
+  grade: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+  alvo: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>',
+  raio: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  grafico: '<path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/>',
+  camadas: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/>',
+  usuarios: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',
+  cartao: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>',
+  plug: '<path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/>',
+  escala: '<path d="M4 19l6-6 4 4 6-8"/><path d="M15 9h5v5"/>',
+  sino: '<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+  codigo: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/>',
+  camera: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7l1.5-3h5L16 7"/><circle cx="12" cy="13.5" r="3.5"/>',
+  calendario: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  sacola: '<path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+  estrela: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+  play: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9v6l5-3z"/>',
+  nuvem: '<path d="M7 18a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 8a4 4 0 0 1 0 10z"/>',
+  chat: '<path d="M4.5 19.5l1.1-3.9A8 8 0 1 1 8.6 18.6z"/>',
+  refresh: '<path d="M20 11a8 8 0 0 0-14.3-4.3L4 9M4 4v5h5M4 13a8 8 0 0 0 14.3 4.3L20 15M20 20v-5h-5"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  seta: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+};

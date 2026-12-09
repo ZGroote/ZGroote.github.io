@@ -30,37 +30,37 @@
     </div>
 
     <ul class="grade">
-      <li style="--i:0" data-servico="Criação de Sites">
+      <li style="--i:0" data-slug="sites">
         <span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></span>
         <h2>Criação de Sites</h2>
         <p>Sites profissionais, rápidos, que funcionam bem no celular e são feitos para aparecer no Google. Sua empresa vista e encontrada sem pagar anúncio.</p>
-        <div class="rodape"><span class="preco"><small>a partir de</small>R$ 1.200</span><a class="detalhes" target="_blank" rel="noopener">Ver mais detalhes</a></div>
+        <div class="rodape"><span class="preco"><small>a partir de</small>R$ 1.200</span><a class="detalhes">Ver mais detalhes</a></div>
       </li>
-      <li style="--i:1" data-servico="Criação de Landing Pages">
+      <li style="--i:1" data-slug="landing-pages">
         <span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h5"/><rect x="8" y="15" width="8" height="3" rx="1"/></svg></span>
         <h2>Criação de Landing Pages</h2>
         <p>Páginas de venda pensadas para converter: design estratégico, texto que convence e foco em gerar resultado de verdade.</p>
-        <div class="rodape"><span class="preco"><small>a partir de</small>R$ 1.200</span><a class="detalhes" target="_blank" rel="noopener">Ver mais detalhes</a></div>
+        <div class="rodape"><span class="preco"><small>a partir de</small>R$ 1.200</span><a class="detalhes">Ver mais detalhes</a></div>
       </li>
-      <li style="--i:2" data-servico="Criação de Sistemas">
+      <li style="--i:2" data-slug="sistemas">
         <span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span>
         <h2>Criação de Sistemas</h2>
         <p>Soluções sob medida para automatizar processos e deixar o seu negócio mais eficiente: CRM, ERP, intranet, gerenciador de conteúdo e muito mais.</p>
-        <div class="rodape"><span class="preco"><small>a partir de</small>R$ 3.500</span><a class="detalhes" target="_blank" rel="noopener">Ver mais detalhes</a></div>
+        <div class="rodape"><span class="preco"><small>a partir de</small>R$ 3.500</span><a class="detalhes">Ver mais detalhes</a></div>
       </li>
-      <li style="--i:3" data-servico="Criação de SaaS">
+      <li style="--i:3" data-slug="saas">
         <span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.9V16h5v-.2c0-.8.4-1.5 1-1.9A6 6 0 0 0 12 3z"/></svg></span>
         <h2>Criação de SaaS</h2>
         <p>Plataformas por assinatura seguras e prontas para crescer com o seu projeto, integradas a APIs e serviços de terceiros.</p>
-        <div class="rodape"><span class="preco"><small>a partir de</small>R$ 5.000</span><a class="detalhes" target="_blank" rel="noopener">Ver mais detalhes</a></div>
+        <div class="rodape"><span class="preco"><small>a partir de</small>R$ 5.000</span><a class="detalhes">Ver mais detalhes</a></div>
       </li>
-      <li style="--i:4" data-servico="Criação de Aplicativos Mobile">
+      <li style="--i:4" data-slug="apps">
         <span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10 6.5h1M13 6.5h1M10 9.5h1M13 9.5h1M10.5 18h3"/></svg></span>
         <span class="novo">Novo</span>
         <h2>Criação de Aplicativos Mobile</h2>
         <p>Aplicativos para Android e iOS com um só código: rápidos, bonitos e ligados ao seu sistema, com publicação na Google Play e na App Store.</p>
         <ul class="tags"><li>Android</li><li>iOS</li><li>Notificações push</li></ul>
-        <div class="rodape"><span class="preco"><small>projeto</small>sob consulta</span><a class="detalhes" target="_blank" rel="noopener">Ver mais detalhes</a></div>
+        <div class="rodape"><span class="preco"><small>projeto</small>sob consulta</span><a class="detalhes">Ver mais detalhes</a></div>
       </li>
       <li style="--i:5" class="outro">
         <h2>Não achou o que precisa?</h2>
@@ -71,13 +71,8 @@
   </main>
 </div>
 
-<script src="../conversa/livre.js"></script>
 <script>
-  const { WHATSAPP, EMAIL } = window.agendaLivre;
-  for (const card of document.querySelectorAll('[data-servico]')) {
-    const msg = `Olá, João! Quero saber mais sobre ${card.dataset.servico}.`, a = card.querySelector('.detalhes');
-    a.href = WHATSAPP ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}` : `mailto:${EMAIL}?subject=${encodeURIComponent(card.dataset.servico)}&body=${encodeURIComponent(msg)}`;
-  }
+  for (const card of document.querySelectorAll('[data-slug]')) card.querySelector('.detalhes').href = 'detalhe/?s=' + card.dataset.slug;
 </script>
 </body>
 </html>
