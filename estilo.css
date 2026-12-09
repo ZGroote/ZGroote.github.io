@@ -258,3 +258,54 @@
     .anima .revela { opacity: 0; transform: translateY(32px); transition: opacity 1000ms var(--ease), transform 1000ms var(--ease); }
     .anima .revela.visto { opacity: 1; transform: none; }
   }
+
+  /* ---------- páginas de tela única (início e serviços): sem rolagem ---------- */
+  .unica { height: 100svh; overflow: hidden; }
+  .unica .moldura { height: calc(100svh - 2 * clamp(8px, 1.6vw, 20px)); min-height: 0; grid-template-columns: minmax(0, 1fr); }
+  .unica header .wrap { height: clamp(56px, 9vh, 84px); }
+  .unica nav a { padding-block: clamp(18px, 3.4vh, 30px); }
+
+  /* início */
+  .unica .hero { min-height: 0; padding-block: clamp(12px, 4vh, 72px); }
+  .unica .hero h1 { font-size: clamp(2.5rem, min(7.4vw, 10.5vh), 6.5rem); margin: clamp(10px, 2.6vh, 28px) 0 clamp(10px, 2.2vh, 24px); }
+  .unica .sub { font-size: clamp(1.15rem, min(2.3vw, 3.4vh), 2rem); }
+  .unica .hero .lead { margin-top: clamp(8px, 1.8vh, 20px); }
+  .unica .hero .acoes { margin-top: clamp(14px, 3.6vh, 36px); }
+  .unica .prazo { margin-top: clamp(10px, 2.4vh, 24px); }
+  .unica .desenho { min-height: 0; }
+  .unica .desenho svg { width: min(760px, 130%, 100vh); }
+  .unica .faixa li { padding-block: clamp(14px, 3.4vh, 32px); }
+  @media (min-width: 901px) and (max-height: 700px) { .unica .faixa { display: none; } }
+
+  /* serviços */
+  .unica main.servicos { display: flex; flex-direction: column; min-height: 0; padding-block: clamp(12px, 3.4vh, 56px); }
+  .unica .servicos h1 { font-size: clamp(2.25rem, min(5.6vw, 8vh), 4.5rem); margin: clamp(8px, 1.6vh, 20px) 0 clamp(6px, 1.4vh, 16px); }
+  .unica .servicos .lead { max-width: 72ch; }
+  .unica .grade { flex: 1; min-height: 0; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: clamp(8px, 1.4vh, 16px); margin-top: clamp(12px, 3vh, 40px); }
+  .unica .grade > li { position: relative; gap: clamp(4px, 1vh, 12px); padding: clamp(14px, 2.6vh, 32px) clamp(16px, 2vw, 28px); overflow: hidden; }
+  .unica .icone { width: clamp(30px, 4.6vh, 52px); height: clamp(30px, 4.6vh, 52px); margin-bottom: clamp(2px, .8vh, 12px); }
+  .unica .icone svg { width: 55%; height: 55%; }
+  .unica .novo { position: absolute; top: clamp(14px, 2.6vh, 32px); right: clamp(16px, 2vw, 28px); }
+  .unica .grade h2 { font-size: clamp(1.15rem, 2.8vh, 1.6rem); }
+  .unica .grade p { font-size: clamp(.8rem, 1.65vh, .95rem); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .unica .rodape { padding-top: clamp(8px, 1.6vh, 20px); }
+  .unica .preco { font-size: clamp(1.1rem, 2.8vh, 1.6rem); }
+  .unica .tags { display: none; }
+  @media (min-height: 1000px) { .unica .tags { display: flex; } }
+  @media (max-height: 760px) { .unica .icone { display: none; } }
+
+  /* celular */
+  @media (max-width: 900px) {
+    .unica .hero { grid-template-rows: auto 1fr; align-content: start; gap: 8px; }
+    .unica .desenho { height: clamp(120px, 24vh, 240px); overflow: hidden; margin: 0 -24px; }
+    .unica .desenho svg { width: clamp(300px, 56vh, 520px); }
+    .unica .faixa { display: none; }
+    .unica .hero .lead { font-size: .92rem; }
+    .unica .btn { height: 48px; }
+    .unica .grade { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(-1 * clamp(16px, 4vw, 56px)); padding-inline: clamp(16px, 4vw, 56px); padding-bottom: 4px; }
+    .unica .grade::-webkit-scrollbar { display: none; }
+    .unica .grade > li { flex: 0 0 min(82%, 340px); scroll-snap-align: center; }
+    .unica .grade p { -webkit-line-clamp: 5; }
+  }
+  @media (max-width: 900px) and (max-height: 760px) { .unica .prazo { display: none; } .unica .desenho { height: 18vh; } }
+  @media (max-width: 900px) and (max-height: 640px) { .unica .hero .lead { display: none; } }
