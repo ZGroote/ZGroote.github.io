@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://mlkhsnkptlxzjpvkksuo.supabase.co; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'none'">
+<script src="../telemetria.js" data-projeto="portfolio"></script>
 <script src="livre.js"></script>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -508,7 +509,7 @@ h1{font-size:clamp(3rem,5.4vw,4.8rem);line-height:.95;letter-spacing:-.015em}
 const EMAIL = window.agendaLivre.EMAIL, WHATSAPP = window.agendaLivre.WHATSAPP;
 const TZ = 'America/Sao_Paulo', LOCAL = Intl.DateTimeFormat().resolvedOptions().timeZone;
 const $ = id => document.getElementById(id);
-const tel = (f, ...a) => window.Telemetria?.[f](...a);   // funil da agenda (telemetria.js); sem ele, nada acontece
+const tel = (f, ...a) => window.Telemetria?.[f]?.(...a);   // funil da agenda (telemetria.js); sem ele, nada acontece
 const fmt = (iso, o, tz = TZ) => new Date(iso).toLocaleString('pt-BR', { timeZone: tz, ...o });
 const ymd = iso => new Date(iso).toLocaleDateString('sv', { timeZone: TZ });          // dia em Brasília
 const hora = (iso, tz) => fmt(iso, { hour: '2-digit', minute: '2-digit' }, tz);
@@ -654,9 +655,12 @@ function confirmado(h, email, d) {
   $('pQuando').textContent = quando;
   $('pEmail').textContent = email;
   passo(3); document.querySelectorAll('#passos span').forEach(s => s.className = 'feito'); document.querySelectorAll('#passos i').forEach(i => i.classList.add('cheio'));
+  tel('etapa', 'confirmou', 5);
   mostrar('ePronto');
 }
 $('fMail').href = `mailto:${EMAIL}`;
+$('pZap').onclick = () => tel('goal', 'agendou', { canal: 'whatsapp' });   // a conversão: o pedido saiu
+$('pMail').onclick = () => tel('goal', 'agendou', { canal: 'email' });
 $('pNovo').onclick = ev => { ev.preventDefault(); carregar(); };
 $('fTentar').onclick = carregar;
 carregar();
