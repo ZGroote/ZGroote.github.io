@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; script-src 'sha256-exQtvHGj1yTkYqp4BUhftmhvYenJSn9CCRZnYtJLd5w='; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src https://yxfkradfwsiyswulbltt.supabase.co">
+  <title>Links · João Groote</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500&amp;family=Newsreader:opsz,wght@6..72,400&amp;display=swap">
+  <link rel="stylesheet" href="../estilo.css">
+  <link rel="stylesheet" href="../painel/painel.css">
+</head>
+<body class="bio">
+  <div class="moldura">
+    <main>
+      <a href="../" aria-label="Início"><img src="../favicon.svg" width="56" height="56" alt=""></a>
+      <h1>João Groote<b>.</b></h1>
+      <div id="links" aria-label="Links">
+        <a class="btn primeiro" href="../conversa/">Marcar uma conversa</a>
+        <a class="btn" href="../servicos/">Serviços</a>
+      </div>
+      <p id="estado" role="status"></p>
+    </main>
+  </div>
+  <script>
+    const lista = document.getElementById('links');
+    const estado = document.getElementById('estado');
+    const api = 'https://yxfkradfwsiyswulbltt.supabase.co/rest/v1/links';
+
+    async function carregar() {
+      try {
+        const resposta = await fetch(api + '?select=titulo,url,descricao,destaque&ativo=eq.true&order=ordem', {
+          headers: { apikey: 'sb_publishable_7SJ4MC0czCZX_V7bsOdaLg_RIJquDZ0' },
+          signal: AbortSignal.timeout(7000),
+        });
+        if (!resposta.ok) throw new Error();
+        const links = await resposta.json();
+        const itens = document.createDocumentFragment();
+        for (const link of links) {
+          let url;
+          try { url = new URL(link.url); } catch { continue; }
+          if (!['http:', 'https:'].includes(url.protocol)) continue;
+          const a = document.createElement('a');
+          a.className = link.destaque ? 'btn primeiro' : 'btn';
+          a.href = url.href;
+          const titulo = document.createElement('strong');
+          titulo.textContent = link.titulo;
+          a.append(titulo);
+          if (link.descricao) {
+            const descricao = document.createElement('span');
+            descricao.textContent = link.descricao;
+            a.append(descricao);
+          }
+          itens.append(a);
+        }
+        if (itens.childElementCount) lista.replaceChildren(itens);   // lista vazia: ficam os dois links fixos
+        estado.textContent = '';
+      } catch {
+        estado.textContent = '';
+      }
+    }
+
+    void carregar();
+  </script>
+</body>
+</html>

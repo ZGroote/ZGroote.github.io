@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Painel — João Groote</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://yxfkradfwsiyswulbltt.supabase.co">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500&amp;family=Newsreader:opsz,wght@6..72,400&amp;display=swap">
+  <link rel="stylesheet" href="../estilo.css">
+  <link rel="stylesheet" href="./painel.css">
+</head>
+<body class="painel">
+  <header class="painel-topo">
+    <div class="wrap painel-linha">
+      <a class="marca" href="../"><img src="../favicon.svg" width="30" height="30" alt=""><span>João Groote<b>.</b></span></a>
+      <button class="btn btn-ghost" id="sair" type="button" hidden>Sair</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>Painel</h1>
+    <p id="estado" role="status" aria-live="polite">Verificando sessão…</p>
+    <p id="erro-sessao" class="painel-erro" role="alert"></p>
+
+    <form id="login" class="painel-caixa painel-acesso" hidden aria-labelledby="login-titulo">
+      <h2 id="login-titulo" tabindex="-1">Entrar</h2>
+      <label for="email">E-mail</label>
+      <input id="email" name="email" type="email" autocomplete="username" aria-describedby="erro-sessao" required>
+      <label for="senha">Senha</label>
+      <input id="senha" name="senha" type="password" autocomplete="current-password" aria-describedby="erro-sessao" required>
+      <button class="btn" type="submit">Entrar</button>
+      <button class="painel-link" id="esqueci" type="button">Esqueci minha senha</button>
+    </form>
+
+    <form id="nova-senha" class="painel-caixa painel-acesso" hidden aria-labelledby="nova-senha-titulo">
+      <h2 id="nova-senha-titulo" tabindex="-1">Defina sua senha</h2>
+      <p id="senha-requisitos">Use pelo menos 12 caracteres.</p>
+      <label for="senha-nova">Nova senha</label>
+      <input id="senha-nova" type="password" autocomplete="new-password" minlength="12" aria-describedby="senha-requisitos erro-sessao" required>
+      <label for="senha-confirmacao">Confirmar nova senha</label>
+      <input id="senha-confirmacao" type="password" autocomplete="new-password" minlength="12" aria-describedby="senha-requisitos erro-sessao" required>
+      <button class="btn" type="submit">Salvar senha</button>
+    </form>
+
+    <form id="verificacao" class="painel-caixa painel-acesso" hidden aria-labelledby="mfa-titulo">
+      <h2 id="mfa-titulo" tabindex="-1">Verificação em dois passos</h2>
+      <div id="cadastro" hidden>
+        <p>Escaneie o QR com seu aplicativo autenticador. Se preferir, digite a chave abaixo no aplicativo.</p>
+        <img id="qr" width="180" height="180" alt="QR para cadastrar a conta no aplicativo autenticador">
+        <code id="chave"></code>
+      </div>
+      <label for="codigo">Código de 6 dígitos do autenticador</label>
+      <input id="codigo" name="codigo" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" aria-describedby="erro-sessao" required>
+      <button class="btn" type="submit">Confirmar código</button>
+    </form>
+    <button class="btn btn-ghost" id="tentar" type="button" hidden>Tentar novamente</button>
+
+    <div id="area" hidden>
+      <div class="painel-abas" role="tablist" aria-label="Seções do painel">
+        <button class="btn btn-ghost" id="aba-funil" type="button" role="tab" aria-controls="funil" aria-selected="false" tabindex="-1">Funil</button>
+        <button class="btn btn-ghost" id="aba-links" type="button" role="tab" aria-controls="links" aria-selected="false" tabindex="-1">Links</button>
+        <button class="btn btn-ghost" id="aba-telemetria" type="button" role="tab" aria-controls="telemetria" aria-selected="false" tabindex="-1">Telemetria</button>
+        <button class="btn btn-ghost" id="aba-agenda" type="button" role="tab" aria-controls="agenda" aria-selected="false" tabindex="-1">Agenda</button>
+      </div>
+      <section id="funil" role="tabpanel" aria-labelledby="aba-funil" hidden>
+        <div class="painel-linha"><h2>Funil</h2><button class="btn primeiro" id="novo-lead" type="button">Novo lead</button></div>
+        <p id="funil-status" role="status"></p>
+        <div id="funil-dados"></div>
+      </section>
+      <section id="links" role="tabpanel" aria-labelledby="aba-links" hidden>
+        <div class="painel-linha"><h2>Links</h2><div class="painel-acoes"><a class="btn" href="../links/" target="_blank" rel="noopener">Ver página pública</a><button class="btn primeiro" id="novo-link" type="button">Novo link</button></div></div>
+        <p id="links-status" role="status"></p>
+        <div id="links-dados"></div>
+      </section>
+      <section id="telemetria" role="tabpanel" aria-labelledby="aba-telemetria" hidden>
+        <div class="painel-linha"><h2>Telemetria</h2><label>Período <select id="periodo"><option value="7">7 dias</option><option value="30" selected>30 dias</option><option value="90">90 dias</option></select></label></div>
+        <p id="telemetria-status" role="status"></p>
+        <div id="telemetria-dados"></div>
+      </section>
+      <section id="agenda" role="tabpanel" aria-labelledby="aba-agenda" hidden>
+        <h2>Agenda</h2>
+      <section class="painel-caixa painel-google" aria-labelledby="google-titulo">
+        <h2 id="google-titulo">Google Agenda</h2>
+        <p id="google-status" role="status"></p>
+        <p id="google-erro" class="painel-erro" role="alert"></p>
+        <button class="btn btn-ghost" id="google-acao" type="button" hidden></button>
+      </section>
+
+      <section id="conversas" class="painel-caixa">
+        <p id="conversas-erro" class="painel-erro" role="alert"></p>
+        <p id="conversas-status" role="status"></p>
+        <h2>Próximas conversas</h2>
+        <ul id="proximas" class="painel-lista"></ul>
+        <h2>Histórico</h2>
+        <ul id="historico" class="painel-lista"></ul>
+        <button class="btn btn-ghost" id="mais" type="button" hidden>Carregar mais conversas</button>
+      </section>
+
+      <section id="disponibilidade" class="painel-caixa">
+        <h2>Faixas semanais</h2>
+        <p>As conversas duram 30 minutos e podem ser marcadas com pelo menos 2 horas de antecedência.</p>
+        <p>Para bloqueios pontuais, marque como ocupado no seu Google Agenda.</p>
+        <p id="faixas-erro" class="painel-erro" role="alert"></p>
+        <p id="faixas-status" role="status"></p>
+        <ul id="faixas" class="painel-lista"></ul>
+        <form id="nova-faixa" class="painel-faixa">
+          <div><label for="dia">Dia da semana</label><select id="dia" name="dia" aria-describedby="faixas-erro" required></select></div>
+          <div><label for="inicio">Início</label><input id="inicio" name="inicio" type="time" aria-describedby="faixas-erro" required></div>
+          <div><label for="fim">Fim</label><input id="fim" name="fim" type="time" aria-describedby="faixas-erro" required></div>
+          <button class="btn" type="submit">Adicionar faixa</button>
+        </form>
+      </section>
+      </section>
+    </div>
+
+    <dialog id="editor" class="painel-caixa" aria-labelledby="editor-titulo">
+      <form id="editor-form">
+        <div class="painel-linha"><h2 id="editor-titulo"></h2><button class="btn" id="fechar-editor" type="button">Fechar</button></div>
+        <div id="editor-campos"></div>
+        <p id="editor-erro" class="painel-erro" role="alert"></p>
+        <button class="btn primeiro" type="submit">Salvar</button>
+      </form>
+    </dialog>
+
+    <dialog id="cancelamento" class="painel-caixa" aria-labelledby="cancelar-titulo" aria-describedby="cancelar-aviso">
+      <form method="dialog">
+        <h2 id="cancelar-titulo">Cancelar conversa?</h2>
+        <p id="cancelar-aviso">Depois de confirmar, apague manualmente o compromisso no Google Agenda.</p>
+        <div class="painel-acoes">
+          <button class="btn btn-ghost" value="voltar" autofocus>Voltar</button>
+          <button class="btn btn-ghost painel-perigo" value="cancelar">Confirmar cancelamento</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+  <script type="module" src="./painel.js"></script>
+</body>
+</html>

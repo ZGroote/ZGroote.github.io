@@ -1,0 +1,73 @@
+.painel [hidden] { display: none !important; }
+.painel main { display: grid; gap: 16px; padding-block: 24px 48px; }
+.painel h1 { margin: 12px 0; font-size: clamp(3rem, 6vw, 5rem); }
+.painel h2 { font: 400 clamp(1.65rem, 4vw, 2.3rem)/1.1 var(--serif); }
+.painel h3 { font: 500 1rem/1.35 var(--sans); }
+.painel .btn { height: auto; min-height: 44px; padding: 7px 14px; background: var(--fundo); color: var(--ink); cursor: pointer; }
+.painel .btn.primeiro { background: var(--acc); color: #04261a; }
+.painel .btn:disabled { opacity: .55; cursor: default; transform: none; }
+.painel-linha { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.painel-caixa, .coluna, .lead-card {
+  display: grid; gap: 10px; padding: 16px; min-width: 0; align-content: start;
+  border: 1px solid var(--linha); border-radius: 12px; background: var(--fundo); overflow-wrap: anywhere;
+}
+.painel-acesso { width: min(100%, 440px); margin-inline: auto; }
+.painel-acesso .btn, .painel-link { justify-self: start; }
+.painel :is(#area, [role="tabpanel"], #editor-campos, .relatorio) { display: grid; gap: 16px; min-width: 0; }
+.painel :is(input, select, textarea) {
+  display: block; width: 100%; min-width: 0; min-height: 44px; padding: 6px 9px;
+  font: 400 1rem var(--sans); color: var(--ink); background: var(--bg); border: 1px solid var(--linha-forte); border-radius: 8px;
+}
+.painel textarea { min-height: 110px; resize: vertical; }
+.painel input[type="checkbox"] { display: inline-block; width: 18px; min-height: auto; accent-color: var(--acc); }
+.painel label { font: 400 .85rem/1.5 var(--mono); color: var(--mute); }
+.painel label:has(input[type="checkbox"]) { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.painel :is(input, select, textarea, button, a):focus-visible, .bio a:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
+.painel-link { min-height: 44px; padding: 0; border: 0; background: transparent; font: inherit; color: var(--acc); text-decoration: underline; cursor: pointer; }
+.painel-abas, .painel-acoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.painel-abas { padding-bottom: 12px; border-bottom: 1px solid var(--linha); }
+.painel-abas [aria-selected="true"] { border-color: var(--acc); color: var(--acc); }
+.painel-lista { list-style: none; padding: 0; }
+.painel-lista li { display: grid; gap: 8px; padding-block: 10px; }
+.painel-lista li + li { border-top: 1px solid var(--linha); }
+.painel-lista p { white-space: pre-wrap; }
+.painel-lista a:not(.btn) { text-decoration: underline; }
+.painel-faixa { display: grid; gap: 12px; align-items: end; }
+.painel-erro, .painel .painel-perigo { color: #fca5a5; }
+.painel :is([role="status"], [role="alert"]):empty, .bio [role="status"]:empty {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+}
+.painel #cadastro { display: grid; gap: 8px; }
+.painel #qr { max-width: 100%; background: #fff; }
+.painel dialog { width: min(calc(100% - 24px), 520px); max-height: calc(100dvh - 24px); margin: auto; color: var(--ink); }
+.painel dialog:not([open]) { display: none; }
+.painel dialog::backdrop { background: rgb(0 0 0 / 70%); }
+.painel dialog form { display: grid; gap: 14px; }
+.painel #editor { width: min(100%, 450px); max-width: 100%; height: 100dvh; max-height: 100dvh; margin: 0 0 0 auto; border-radius: 0; }
+.quadro { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 10px; }
+.coluna { padding: 12px; }
+.lead-card { padding: 10px; background: var(--bg); }
+.lead-card p, .numero { font-size: .85rem; }
+.numero { font-family: var(--mono); color: var(--acc); }
+.muted { color: var(--mute); }
+.indicadores, .tabelas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 12px; }
+.indicador { font: 400 2.75rem/1 var(--serif); color: var(--acc); }
+.relatorio svg { width: 100%; color: var(--acc); }
+.relatorio table { width: 100%; border-collapse: collapse; text-align: left; font-size: .9rem; overflow-wrap: anywhere; }
+.relatorio :is(th, td) { padding: 6px; border-bottom: 1px solid var(--linha); }
+.barras { list-style: none; padding: 0; display: grid; gap: 8px; }
+.barras li { display: grid; grid-template-columns: minmax(100px, 1fr) minmax(60px, 3fr) auto; align-items: center; gap: 8px; }
+.barras meter { width: 100%; accent-color: var(--acc); }
+.barras meter::-webkit-meter-optimum-value { background: var(--acc); }
+.bio .moldura { grid-template-rows: 1fr; }
+.bio main { width: min(calc(100% - 32px), 480px); margin-inline: auto; padding-block: clamp(48px, 13vh, 132px); text-align: center; }
+.bio img { display: block; margin-inline: auto; }
+.bio h1 { font-size: clamp(3rem, 9vw, 5rem); }
+.bio #links { display: grid; gap: 12px; margin-top: 32px; }
+.bio .btn { height: auto; min-height: 52px; padding: 12px 20px; flex-direction: column; justify-content: center; gap: 3px; overflow-wrap: anywhere; }
+.bio .btn span { font-weight: 400; }
+@media (min-width: 640px) {
+  .painel-faixa { grid-template-columns: 1.4fr 1fr 1fr auto; }
+  .painel-google { grid-template-columns: 1fr auto; align-items: center; }
+  .painel-google h2, .painel-google .painel-erro { grid-column: 1 / -1; }
+}
