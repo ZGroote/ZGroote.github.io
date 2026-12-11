@@ -1,5 +1,5 @@
 /* Telemetria v2 — sem cookies e sem dados pessoais (regras: AGENTS.md). Uso e opções: README.
-   <script src="telemetria.js" data-projeto="rovya-site" data-endpoint="https://SEU-ID.supabase.co/functions/v1/coletar"></script> */
+   <script src="telemetria.js" data-projeto="portfolio" data-endpoint="https://SEU-ID.supabase.co/functions/v1/coletar"></script> */
 (function () {
   'use strict';
   var nada = function () {};
